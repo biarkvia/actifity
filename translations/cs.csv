@@ -1,0 +1,288 @@
+# Layout
+Czech;Český
+English;Anglický
+Belarusian;Beloruský
+German;Nemecký
+# Error
+Error Page;Chybová stránka
+Oops...;Jejda...
+Your browser sent a request that this server could not understand or process.;Váš prohlížeč odeslal požadavek, kterému server nerozuměl nebo ho nemohl zpracovat.
+Server Error;Chyba serveru
+We're sorry! Something went wrong on our side. Please try again later.;Omlouváme se! Na naší straně došlo k chybě. Zkuste to prosím později.
+You do not have permission to view this page. Please try contact the web site administrator if you believe you should be able to view this page.;Nemáte oprávnění zobrazit tuto stránku. Pokud si myslíte, že byste k ní měli mít přístup, kontaktujte správce webu.
+Page Not Found;Stránka nebyla nalezena
+The page you requested could not be found. It is possible that the address is incorrect, or that the page no longer exists. Please use a search engine to find what you are looking for.;Požadovaná stránka nebyla nalezena. Je možné, že adresa je chybná, nebo stránka již neexistuje. Zkuste použít vyhledávač.
+error 404;chyba 404
+The page you requested has been taken off the site. We apologize for the inconvenience.;Požadovaná stránka byla odstraněna ze stránek. Omlouváme se za nepříjemnosti.
+error 410;chyba 410
+We're sorry! The server encountered an internal error and was unable to complete your request. Please try again later.;Omlouváme se! Server narazil na interní chybu a nemohl dokončit váš požadavek. Zkuste to prosím později.
+error 500;chyba 500
+Site is temporarily down for maintenance;Stránky jsou dočasně nedostupné z důvodu údržby
+We're Sorry;Omlouváme se
+The site is temporarily down for maintenance. Please try again in a few minutes.;Stránky jsou dočasně nedostupné kvůli údržbě. Zkuste to prosím za několik minut znovu.
+# Header
+My account;Můj účet
+About the app;O aplikaci
+Home Page; Domovská stránka
+Account;Účet
+Logout;Odhlásit se
+Login;Přihlásit se
+Register;Registrovat se
+# Footer
+About the project;O projektu
+Author;Autor
+# Home Page
+Home Page;Domovská stránka
+Find your training.;Najdi si svůj trénink.
+Join the community.;Připoj se ke komunitě.
+Book your lesson.;Rezervuj si lekci.
+Advanced filters;Pokročilé filtry
+What are you looking for?;Co hledáte?
+Type of sport:;Typ sportu:
+City or location:;Město nebo lokalita:
+Date and time:;Datum a čas:
+Search;Hledat
+Select;Vybrat
+Popular lessons;Oblíbené lekce
+How it works;Jak to funguje
+Discover and book thousands of sports lessons, events, and sections near you. Join the sports community and achieve your goals!;Objevujte a rezervujte si tisíce sportovních lekcí, akcí a kroužků ve svém okolí. Přidejte se ke sportovní komunitě a plňte si své cíle!
+# Flash messages
+You have been logged out;Byl jste odhlášen
+# Sign
+Password;Heslo
+Invalid credentials;Neplatné přihlašovací údaje
+# About
+Web Application for Efficient Organization of Sports Activities;Webová aplikace pro efektivní organizaci sportovních aktivit
+is a responsive web application designed to help organize and manage sports activities such as group lessons, events, and sports sections.;je responzivní webová aplikace navržená tak, aby pomáhala organizovat a spravovat sportovní aktivity, jako jsou skupinové lekce, události a sportovní sekce.
+The application provides personalized accounts for both;Aplikace poskytuje personalizované účty jak pro
+regular users;běžné uživatele
+and;tak i pro
+organizers;organizátory
+The application supports multilingual interfaces (Czech, English, Belarusian, and German) to ensure accessibility for a diverse range of users.;Aplikace podporuje vícejazyčné rozhraní (čeština, angličtina, běloruština a němčina), aby byla zajištěna přístupnost pro široké spektrum uživatelů.
+Users can browse and reserve events, while organizers can create, update, and manage their activities - including sending notifications to participants.;Uživatelé mohou procházet a rezervovat události, zatímco organizátoři mohou vytvářet, upravovat a spravovat své aktivity - včetně zasílání notifikací účastníkům.
+The goal is to provide a simple, efficient, and flexible user experience, solving common issues like complicated reservation systems and limited control for organizers through a carefully designed feature set.;Cílem je poskytnout jednoduché, efektivní a flexibilní uživatelské prostředí, které řeší běžné problémy, jako jsou složité rezervační systémy a omezená kontrola pro organizátory, prostřednictvím pečlivě navržené sady funkcí.
+Main Features;Hlavní funkce
+User registration, profile editing, and account management;Registrace uživatele, úprava profilu a správa účtu
+Browsing and reserving events, sections, and group lessons;Procházení a rezervace událostí, sekcí a skupinových lekcí
+Filtering activities by sport type, difficulty, location, and more;Filtrování aktivit podle typu sportu, obtížnosti, lokality a dalších
+Organizer dashboard for managing activities and participants;Dashboard pro organizátory pro správu aktivit a účastníků
+Sending real-time notifications to event attendees;Odesílání notifikací účastníkům událostí v reálném čase
+Technology Stack;Technologický stack
+Communication:;Komunikace:
+REST API architecture;REST API architektura
+The application is built for real-world sports activity management, ensuring high usability and a seamless experience for all users.;Aplikace je vytvořena pro reálnou správu sportovních aktivit a zajišťuje vysokou použitelnost a bezproblémový zážitek pro všechny uživatele.
+# Sport
+Invalid difficulty level;Neplatná úroveň obtížnosti
+# Base
+Changes saved;Změny byly uloženy
+# Account
+Edit account;Upravit účet
+Go to Home;Na úvodní stránku
+Contacts;Kontakty
+Personal information;Osobní údaje
+My details;Moje údaje
+First name;Jméno
+Last name;Příjmení
+Phone;Telefon
+Save;Uložit
+# Organization
+Responsible user must have organizer role;Zodpovědný uživatel musí mít roli organizátora
+# Exception
+# Register
+Email is already registered;Email je již registrován
+Repeat password;Zopakujte heslo
+Passwords must match;Hesla se musí shodovat
+Registration successful;Registrace byla úspěšná
+Registration failed. Please try again later;Registrace selhala. Zkuste to prosím později
+Please enter a valid email address;Zadejte platnou emailovou adresu
+# Event
+No events found;Nebyly nalezeny žádné události
+Getter not found on entity;Getter nebyl nalezen na entitě
+Entity not found;Entita nebyla nalezena
+Security token expired. Please submit again;Bezpečnostní token vypršel. Odešlete prosím znovu
+Search results;Výsledky hledání
+Login information;Přihlašovací údaje
+Please enter a valid phone number;Prosím zadejte platné telefonní číslo
+Password must be at least 8 characters long;Heslo musí mít alespoň 8 znaků
+This field is required.;Toto pole je povinné.
+First name is required;Jméno je povinné
+Last name is required;Příjmení je povinné
+Please fill at least one filter to search;Vyplňte prosím alespoň jeden filtr pro vyhledávání
+Delete account;Smazat účet
+Confirm deletion;Potvrzení smazání
+Are you sure you want to delete your account permanently? This action cannot be undone;Opravdu chcete trvale smazat svůj účet? Tuto akci nelze vrátit zpět
+Your account has been deleted;Váš účet byl smazán
+Cancel;Zrušit
+Delete;Smazat
+Max file size is 2 MB;Maximální velikost souboru je 2 MB
+Only JPEG, PNG or GIF images are allowed;Jsou povoleny pouze obrázky ve formátu JPEG, PNG nebo GIF
+The image must be at most eight hundred by eight hundred pixels;Obrázek musí mít maximálně osmset na osmset  pixelů
+Photo deleted;Fotografie byla smazána
+Upload photo;Nahrát fotografii
+Delete photo;Smazat fotografii
+Profile photo;Profilová fotografie
+Reserve;Rezervovat
+Details;Podrobností
+Finded events;Nalezené události
+Enter;Zadejte
+Date range:;Datum od-do:
+Capacity:;Kapacita:
+Min;Od
+Max;Do
+Organization:;Organizace:
+Location:;Lokace:
+Location;Lokace
+Type:;Typ:
+Basic information;Základní informace
+Description;Popis
+Close;Zavřit
+Leave;Zrušit účast
+No reservations found;Žádné rezervace nebyly nalezeny
+Actions;Akce
+Reserved events;Rezervované události
+My reservations;Moje rezervace
+Your reservation has been cancelled;Vaše rezervace byla zrušena
+You have no active reservation for this event;Pro tuto událost nemáte aktivní rezervaci
+User not found;Uživatel nebyl nalezen
+Event not found;Událost nebyla nalezena
+Sorry, this event is already full;Omlouváme se, tato událost je již plně obsazena
+You have already reserved this event;Tuto událost jste již rezervovali
+You must be logged in to cancel your reservation;Pro zrušení rezervace se musíte přihlásit
+Your reservation has been successfully confirmed!;Vaše rezervace byla úspěšně potvrzena!
+You need to be logged in to make a reservation;Pro vytvoření rezervace se musíte přihlásit
+Reservation;Rezervace
+Session expired, please log in again;Relace vypršela, přihlaste se prosím znovu
+Event photo(s);Fotografie akce
+No participants yet;Zatím žádní účastníci
+Participants;Účastníci
+Verification code;Ověřovací kód
+Please enter the verification code sent to your email;Zadejte ověřovací kód, který byl odeslán na váš email
+Code must be 6 digits;Kód musí obsahovat 6 číslic
+Verify;Ověřit
+Too many attempts. Try again later;Příliš mnoho pokusů. Zkuste to znovu později
+You are temporarily blocked for 20 minutes;Byli jste dočasně zablokováni na 20 minut
+Invalid or expired verification code;Neplatný nebo vypršelý ověřovací kód
+Verification session expired. Please register again;Relace ověření vypršela. Zaregistrujte se znovu
+Registration successful!;Registrace byla úspěšná!
+Verification session expired. Please log in again;Relace ověření vypršela. Přihlaste se znovu
+Login successful!;Přihlášení bylo úspěšné!
+Login failed;Přihlášení se nezdařilo
+Too many attempts. Please try again in %d minutes;Příliš mnoho pokusů. Zkuste to znovu za %d minut
+You have reached the limit of verification emails. Please wait 20 minutes;Dosáhli jste limitu ověřovacích emailů. Počkejte 20 minut
+Failed to send verification email. Please try again later;Odeslání ověřovacího emailu se nezdařilo. Zkuste to znovu později
+Verification code has been sent to your email;Ověřovací kód byl odeslán na váš email
+Too many verification requests. Please wait 20 minutes;Příliš mnoho požadavků na ověření. Počkejte 20 minut
+Your login verification code:;Váš ověřovací kód pro přihlášení:
+This code is valid for 5 minutes;Tento kód je platný po dobu 5 minut
+Failed to send verification email;Odeslání ověřovacího emailu se nezdařilo
+Verification code sent to your email. Please check your inbox;Ověřovací kód byl odeslán na váš email. Zkontrolujte svou doručenou poštu
+Login verification;Ověření přihlášení
+Email verification;Ověření emailu
+Please enter the 6-digit verification code that was sent to your email address;Zadejte 6místný ověřovací kód, který byl odeslán na vaši emailovou adresu
+Back to login;Zpět na přihlášení
+Back to registration;Zpět na registraci
+Too many failed attempts. Try again at %s.;Příliš mnoho neúspěšných pokusů. Zkuste to znovu v %s.
+Login verification code;Ověřovací kód pro přihlášení
+Welcome to our platform!;Vítejte na naší platformě
+Email verification code;Ověřovací kód emailu
+Your verification code is:;Váš ověřovací kód je:
+Password reset code;Kód pro obnovení hesla
+Your password reset code:;Váš kód pro obnovení hesla:
+Send verification code;Odeslat ověřovací kód
+Reset password;Obnovit heslo
+Password reset verification;Ověření obnovení hesla
+Create new password;Vytvořit nové heslo
+New password;Nové heslo
+Please enter a new password;Zadejte nové heslo
+Confirm password;Potvrďte heslo
+Please confirm your new password;Potvrďte své nové heslo
+Passwords do not match;Hesla se neshodují
+Save new password;Uložit nové heslo
+Password successfully updated! You can now log in;Heslo bylo úspěšně aktualizováno! Nyní se můžete přihlásit
+Failed to update password;Nepodařilo se aktualizovat heslo
+User with email '%s' not found;Uživatel s emailem %s nebyl nalezen
+Back to password reset;Zpět na obnovení hesla
+I am an organizer;Jsem organizátor
+Forgot password?;Zapomněli jste heslo?
+Verification successful! Please enter your new password;Ověření bylo úspěšné! Zadejte prosím své nové heslo
+Verification session expired. Please try again;Ověřovací relace vypršela. Zkuste to prosím znovu
+Your email has been successfully updated!;Váš email byl úspěšně aktualizován!
+Back to account settings;Zpět na nastavení účtu
+Email change confirmation;Potvrzení změny emailu
+Confirm your new email;Potvrďte svůj nový email
+Your verification code is:;Váš ověřovací kód je:
+Verification code sent to your new email;Ověřovací kód byl odeslán na váš nový email
+This email is already in use;Tento email je již používán
+Organization deleted;Organizace byla odstraněna
+Create new organization;Vytvořit novou organizaci
+My organizations;Moje organizace
+You have no organizations yet;Zatím nemáte žádné organizace
+Edit;Upravit
+View;Zobrazit
+Organization list;Seznam organizací
+Events;Události
+Edit organization;Upravit organizaci
+Organizations;Organizace
+Name;Název
+Event deleted;Událost byla odstraněna
+You have no events yet;Zatím nemáte žádné události
+Create new event;Vytvořit novou událost
+My events;Moje události
+Type;Typ
+Starts at;Začátek
+Ends at;Konec
+Capacity;Kapacita
+Organization;Organizace
+Event list;Seznam událostí
+Notification sent to all participants;Upozornění bylo odesláno všem účastníkům
+Notify participants;Upozornit účastníky
+Enter organization name;Zadejte název organizace
+Short description of your organization;Stručný popis vaší organizace
+Organization not found;Organizace nebyla nalezena
+Responsible user not found;Odpovědný uživatel nebyl nalezen
+Organization updated successfully!;Organizace byla úspěšně aktualizována!
+Organization created successfully!;Organizace byla úspěšně vytvořena!
+Back to organization list;Zpět na seznam organizací
+Edit organization;Upravit organizaci
+Creating new organization;Vytvoření nové organizace
+Creating new event;Vytvoření nové události
+Edit event;Upravit událost
+Event details;Podrobnosti o události
+Back to event list;Zpět na seznam událostí
+Organization not found for this user;Organizace pro tohoto uživatele nebyla nalezena
+New participant joined your event;Nový účastník se připojil k vaší události
+has joined your event;se připojil(a) k vaší události
+Reservation confirmed;Rezervace byla potvrzena
+Your reservation for the event;Vaše rezervace na událost
+has been confirmed!;byla potvrzena!
+has left the event;opustil(a) událost
+You have cancelled your reservation for the event;Zrušili jste svou rezervaci na tuto událost
+Participant left your event;Účastník opustil vaši událost
+Reservation cancelled;Rezervace zrušena
+Message:;Zpráva:
+Please enter a message;Zadejte prosím zprávu
+Enter your message here;Zadejte svou zprávu zde
+Message:;Zpráva:
+User not logged in;Uživatel není přihlášen
+File must be smaller than 5 MB;Soubor musí být menší než 5 MB
+Failed to upload image:;Nepodařilo se nahrát obrázek:
+Send;Odeslat
+Please select an organization;Vyberte prosím organizaci
+User ID required for EventForm;ID uživatele je vyžadováno pro formulář události
+Event updated successfully!;Událost byla úspěšně aktualizována!
+Event created successfully!;Událost byla úspěšně vytvořena!
+Enter event title;Zadejte název události
+Short description of the event;Stručný popis události
+Type or select existing;Zadejte nebo vyberte existující typ
+Capacity must be at least 1;Kapacita musí být alespoň 1
+Sport or select existing;Zadejte nebo vyberte existující sport
+Location or select existing;Zadejte nebo vyberte existující místo
+Verify account deletion;Ověřit smazání účtu
+Verification code sent to your email;Ověřovací kód byl odeslán na váš e-mail
+Account deletion confirmation;Potvrzení smazání účtu
+Confirm account deletion;Potvrdit smazání účtu
+Your account has been permanently deleted;Váš účet byl trvale smazán
+Notification from organizer;Upozornění od organizátora
+Event is full;Událost je plná
+We could not send the confirmation email, please try again later;Nepodařilo se odeslat potvrzovací email, zkuste to prosím později
+No popular events found;Žádné oblíbené události nebyly nalezeny

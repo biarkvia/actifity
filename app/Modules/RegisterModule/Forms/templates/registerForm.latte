@@ -1,0 +1,63 @@
+{varType Nette\Application\UI\Form $form}
+
+<div class="account-form-wrapper">
+    {form $form, class => 'account-edit-form', novalidate => true}
+        <div class="account-card wide">
+            <h1 class="form-title">{_'Register'}</h1>
+            <section class="form-section">
+                <div class="form-row toggle-row" style="margin-bottom: 2rem">
+                    <label class="toggle" for="frm-registerForm-isOrganizer">
+                        <input n:name="isOrganizer" id="frm-registerForm-isOrganizer">
+                        <span class="toggle-track">
+                            <span class="toggle-thumb"></span>
+                        </span>
+                        <span class="toggle-label">{_'I am an organizer'}</span>
+                    </label>
+                    <span n:ifcontent class="form-error-inline">{$form['isOrganizer']->error}</span>
+                </div>
+                <h2 class="section-title">{_'Personal information'}</h2>
+                <div class="grid-2">
+                    <div class="form-row">
+                        {label firstName, class => $form['firstName']->isRequired() ? 'required-label' : null /}
+                        {$form['firstName']->getControl()}
+                        <span n:ifcontent class="form-error-inline">{$form['firstName']->error}</span>
+                    </div>
+                    <div class="form-row">
+                        {label lastName, class => $form['lastName']->isRequired() ? 'required-label' : null /}
+                        {$form['lastName']->getControl()}
+                        <span n:ifcontent class="form-error-inline">{$form['lastName']->error}</span>
+                    </div>
+                </div>
+            </section>
+            <section class="form-section">
+                <h2 class="section-title">{_'Login information'}</h2>
+                <div class="grid-1">
+                    <div class="form-row">
+                        {label phone /}
+                        {$form['phone']->getControl()}
+                        <span n:ifcontent class="form-error-inline">{$form['phone']->error}</span>
+                    </div>
+                    <div class="form-row">
+                        {label email, class => $form['email']->isRequired() ? 'required-label' : null /}
+                        {$form['email']->getControl()}
+                        <span n:ifcontent class="form-error-inline">{$form['email']->error}</span>
+                    </div>
+                    <div class="form-row">
+                        {label password, class => $form['password']->isRequired() ? 'required-label' : null /}
+                        {$form['password']->getControl()}
+                        <span n:ifcontent class="form-error-inline">{$form['password']->error}</span>
+                    </div>
+                    <div class="form-row">
+                        {label passwordVerify, class => $form['passwordVerify']->isRequired() ? 'required-label' : null /}
+                        {$form['passwordVerify']->getControl()}
+                        <span n:ifcontent class="form-error-inline">{$form['passwordVerify']->error}</span>
+                    </div>
+                </div>
+            </section>
+            <div class="form-actions">
+                <a href="{link :Home:Home:default}" class="btn btn-danger">{_'Go to Home'}</a>
+                {input send, class => 'btn btn-primary'}
+            </div>
+        </div>
+    {/form}
+</div>

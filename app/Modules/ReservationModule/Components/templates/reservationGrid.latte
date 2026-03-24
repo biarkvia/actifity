@@ -1,0 +1,137 @@
+<div class="account-form-wrapper reservations">
+    <div class="account-card wide">
+        <h1 class="form-title">{_'My reservations'}</h1>
+        <section class="form-section">
+            <h2 class="section-title">{_'Reserved events'}</h2>
+            <div n:snippet="reservationsGrid" class="grid-1">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                        <tr>
+                            {foreach $fields as $name => $f}
+                                <th>{$f['label'] ?? ucfirst($name)}</th>
+                            {/foreach}
+                            <th class="text-end" style="text-align: center !important;">{_'Actions'}:</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {foreach $reservations as $event}
+                            <tr>
+                                {foreach $fields as $name => $f}
+                                    {var $getter = $f['getter']}
+                                    <td>
+                                            {if $getter === 'getStartsAt' || $getter === 'getEndsAt' || $getter === 'getDateRange'}
+                                            {var $start = $event->getStartsAt()}
+                                            {var $end = $event->getEndsAt()}
+                                            {if $start instanceof DateTimeInterface && $end instanceof DateTimeInterface}
+                                                {$start|date:'j. n. Y H:i'} - {$end|date:'j. n. Y H:i'}
+                                            {elseif $start instanceof DateTimeInterface}
+                                                {$start|date:'j. n. Y H:i'}
+                                            {elseif $end instanceof DateTimeInterface}
+                                                {$end|date:'j. n. Y H:i'}
+                                            {/if}
+                                        {elseif method_exists($event, $getter)}
+                                            {var $val = $event->$getter()}
+                                            {if $val instanceof DateTimeInterface}
+                                                {$val|date:'j. n. Y H:i'}
+                                            {elseif is_object($val) && method_exists($val, 'getName')}
+                                                {$val->getName()}
+                                            {else}
+                                                {$val}
+                                            {/if}
+                                        {/if}
+                                    </td>
+                                {/foreach}
+                                <td class="text-end">
+                                    {var $bl = $presenter->storeRequest()}
+
+                                    <a href="{plink :Reservation:Reservation:view id => $event->getId(), backlink => $bl}" class="btn btn-secondary" data-detail-link>{_'Details'}</a>
+                                    <a href="{plink :Reservation:Reservation:cancelReservation id => $event->getId(), backlink => $presenter->storeRequest()}" class="btn btn-danger">{_'Leave'}</a>
+                                </td>
+                            </tr>
+                        {/foreach}
+                            {if count($reservations) === 0}
+                                <tr>
+                                    <td colspan="{count($fields) + 1}" class="text-center text-muted py-3">
+                                        {_'No reservations found'}
+                                    </td>
+                                </tr>
+                            {/if}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+{block scripts}
+    <script>
+        function initEventPhotoSlider(context = document) {
+            context.querySelectorAll('.event-photo-wrapper').forEach(wrapper => {
+                const photos = JSON.parse(wrapper.dataset.photos || '[]');
+                if (photos.length <= 1) return;
+
+                let index = 0;
+                const img   = wrapper.querySelector('img');
+                const left  = wrapper.querySelector('.arrow-left');
+                const right = wrapper.querySelector('.arrow-right');
+
+                const update = () => img.src = photos[index];
+
+                left?.addEventListener('click', e => {
+                    e.stopPropagation();
+                    index = (index - 1 + photos.length) % photos.length;
+                    update();
+                });
+
+                right?.addEventListener('click', e => {
+                    e.stopPropagation();
+                    index = (index + 1) % photos.length;
+                    update();
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initEventPhotoSlider();
+        });
+
+        document.addEventListener('click', async e => {
+            const link = e.target.closest('[data-detail-link]');
+            if (!link) return;
+
+            e.preventDefault();
+
+            try {
+                const response = await fetch(link.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                const html = await response.text();
+
+                const detailContainer = document.getElementById('event-detail-container')
+                    || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'event-detail-container' }));
+
+                detailContainer.innerHTML = html;
+
+                initEventPhotoSlider(detailContainer);
+
+                const overlay = detailContainer.querySelector('#event-detail-overlay');
+                overlay.hidden = false;
+                document.body.style.overflow = 'hidden';
+
+                const closeBtn = overlay.querySelector('[data-close]');
+                const closeModal = () => {
+                    overlay.hidden = true;
+                    document.body.style.overflow = '';
+                    detailContainer.innerHTML = '';
+                };
+
+                closeBtn?.addEventListener('click', closeModal);
+                overlay.addEventListener('click', ev => { if (ev.target === overlay) closeModal(); });
+                document.addEventListener('keydown', ev => { if (!overlay.hidden && ev.key === 'Escape') closeModal(); });
+
+            } catch (err) {
+                console.error('Failed to load event detail', err);
+            }
+        });
+    </script>
+{/block}

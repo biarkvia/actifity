@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  app:
+    build: .
+    container_name: actifity_app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: "mysql://root:@db:3306/actifity"
+    networks:
+      - actifity_net
+
+  db:
+    image: mysql:8.0
+    container_name: actifity_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: actifity
+      MYSQL_ROOT_PASSWORD: ""
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_SSL_MODE: DISABLED
+      DB_DUMP_PASSPHRASE: "topsecret" # Temporary demo key - for diploma demonstration only. The database dump does NOT contain any real or sensitive data. This passphrase will be changed after evaluation
+    command: --skip-ssl --default-authentication-plugin=mysql_native_password
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/actifity.sql.gpg:/docker-entrypoint-initdb.d/actifity.sql.gpg:ro
+      - ./scripts/entrypoint-decrypt.sh:/entrypoint-decrypt.sh:ro
+    entrypoint: ["/entrypoint-decrypt.sh"]
+    networks:
+      - actifity_net
+
+networks:
+  actifity_net:
+
+volumes:
+  db_data:

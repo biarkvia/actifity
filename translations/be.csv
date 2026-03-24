@@ -1,0 +1,293 @@
+# Layout
+Czech;Чэшская
+English;Англійская
+Belarusian;Беларуская
+German;Нямецкая
+# Error
+Error Page;Старонка памылкі
+Oops...;Ой…
+Your browser sent a request that this server could not understand or process.;Ваш браўзер адправіў запыт, які сервер не змог зразумець або апрацаваць.
+Server Error;Памылка сервера
+We're sorry! Something went wrong on our side. Please try again later.;Прабачце! На нашым баку нешта пайшло не так. Калі ласка, паспрабуйце пазней.
+You do not have permission to view this page. Please try contact the web site administrator if you believe you should be able to view this page.;У вас няма правоў для прагляду гэтай старонкі. Калі лічыце, што доступ павінен быць, звяжыцеся з адміністратарам сайта.
+Page Not Found;Старонка не знойдзена
+The page you requested could not be found. It is possible that the address is incorrect, or that the page no longer exists. Please use a search engine to find what you are looking for.;Запатрабаваная старонка не знойдзена. Магчыма, адрас указаны няправільна або старонка больш не існуе. Калі ласка, скарыстайцеся пошукам, каб знайсці патрэбнае.
+error 404;памылка 404
+The page you requested has been taken off the site. We apologize for the inconvenience.;Запатрабаваная старонка выдалена з сайта. Прабачце за нязручнасці.
+error 410;памылка 410
+We're sorry! The server encountered an internal error and was unable to complete your request. Please try again later.;Прабачце! На серверы адбылася ўнутраная памылка, запыт не быў выкананы. Калі ласка, паспрабуйце пазней.
+error 500;памылка 500
+Site is temporarily down for maintenance;Сайт часова недаступны з-за тэхнічнага абслугоўвання
+We're Sorry;Прабачце
+The site is temporarily down for maintenance. Please try again in a few minutes.;Сайт часова недаступны з-за абслугоўвання. Калі ласка, паспрабуйце праз некалькі хвілін.
+# Header
+My account;Мой уліковы запіс
+About the app;Пра прыкладанне
+Home Page;Галоўная старонка
+Account;Уліковы запіс
+Logout;Выйсці
+Login;Увайсці
+Register;Зарэгістравацца
+# Footer
+About the project;Пра праект
+Author;Аўтар
+# Home Page
+Home Page;Галоўная старонка
+Find your training.;Знайдзі сваю трэніроўку.
+Join the community.;Далучайся да супольнасці.
+Book your lesson.;Забраніруй занятак.
+Advanced filters;Пашыраныя фільтры
+What are you looking for?;Што вы шукаеце?
+Type of sport:;Від спорту:
+City or location:;Горад або лакацыя:
+Date and time:;Дата і час:
+Search;Шукаць
+Select;Выбраць
+Popular lessons;Папулярныя заняткі
+How it works;Як гэта працуе
+Discover and book thousands of sports lessons, events, and sections near you. Join the sports community and achieve your goals!;Адкрый і браніруй тысячы спартыўных заняткаў, падзей і секцый побач з табой. Далучайся да спартыўнай супольнасці і дасягай сваіх мэтаў!
+# Flash messages
+You have been logged out;Вы выйшлі з сістэмы
+# Sign
+Password:;Пароль:
+Invalid credentials;Няправільныя ўліковыя даныя
+# About
+Web Application for Efficient Organization of Sports Activities;Вэб-прыкладанне для эфектыўнай арганізацыі спартыўных мерапрыемстваў
+is a responsive web application designed to help organize and manage sports activities such as group lessons, events, and sports sections.;— гэта адаптыўнае вэб-прыкладанне, распрацаванае для арганізацыі і кіравання спартыўнымі актыўнасцямі: групавымі заняткамі, падзеямі і спартыўнымі секцыямі.
+The application provides personalized accounts for both;Прыкладанне прадастаўляе персаналізаваныя ўліковыя запісы як для
+regular users;звычайных карыстальнікаў
+and;і для
+organizers;арганізатараў
+The application supports multilingual interfaces (Czech, English, Belarusian, and German) to ensure accessibility for a diverse range of users.;Прыкладанне падтрымлівае шматмоўныя інтэрфейсы (чэшскую, англійскую, беларускую і нямецкую), каб забяспечыць даступнасць для шырокага кола карыстальнікаў.
+Users can browse and reserve events, while organizers can create, update, and manage their activities - including sending notifications to participants.;Карыстальнікі могуць праглядаць і браніраваць падзеі, а арганізатары - ствараць, абнаўляць і кіраваць сваімі актыўнасцямі, уключаючы дасыланне апавяшчэнняў удзельнікам.
+The goal is to provide a simple, efficient, and flexible user experience, solving common issues like complicated reservation systems and limited control for organizers through a carefully designed feature set.;Мэта — забяспечыць просты, эфектыўны і гнуткі карыстальніцкі досвед, вырашаючы такія праблемы, як складаныя сістэмы браніравання і абмежаваны кантроль для арганізатараў, дзякуючы прадуманаму набору функцый.
+Main Features;Асноўныя магчымасці
+User registration, profile editing, and account management;Рэгістрацыя карыстальніка, рэдагаванне профілю і кіраванне ўліковым запісам
+Browsing and reserving events, sections, and group lessons;Прагляд і браніраванне падзей, секцый і групавых заняткаў
+Filtering activities by sport type, difficulty, location, and more;Фільтрацыя актыўнасцяў па відзе спорту, складанасці, лакацыі і інш.
+Organizer dashboard for managing activities and participants;Панэль арганізатара для кіравання актыўнасцямі і ўдзельнікамі
+Sending real-time notifications to event attendees;Дасыланне апавяшчэнняў удзельнікам падзей у рэальным часе
+Technology Stack;Тэхналагічны стэк
+Communication:;Камунікацыя:
+REST API architecture;Архітэктура REST API
+The application is built for real-world sports activity management, ensuring high usability and a seamless experience for all users.;Прыкладанне створана для рэальнага кіравання спартыўнымі актыўнасцямі, забяспечваючы зручнасць выкарыстання і бесперабойную працу для ўсіх карыстальнікаў.
+# Sport
+Invalid difficulty level;Недапушчальны ўзровень складанасці
+# Base
+Changes saved;Змены захаваныя
+# Account
+Edit account;Рэдагаваць уліковы запіс
+Go to Home;На галоўную
+Contacts;Кантакты
+Personal information;Асабістыя даныя
+First name;Імя
+Last name;Прозвішча
+Phone;Тэлефон
+Save;Захаваць
+# Organization
+Responsible user must have organizer role;Адказны карыстальнік павінен мець ролю арганізатара
+# Exception
+User not found;Карыстальнік не знойдзены
+# Register
+Email is already registered;Электронная пошта ўжо зарэгістраваная
+Repeat password:;Паўтарыце пароль:
+Repeat password;Паўтарыце пароль:
+Passwords must match;Паролі павінны супадаць
+Registration successful;Рэгістрацыя прайшла паспяхова
+Registration failed. Please try again later;Рэгістрацыя не атрымалася. Калі ласка, паспрабуйце пазней
+Please enter a valid email address;Калі ласка, увядзіце карэктны адрас электроннай пошты
+# Event
+No events found;Падзей не знойдзена
+Getter not found on entity;Гетэр не знойдзены ў сутнасці
+Entity not found;Сутнасць не знойдзена
+Security token expired. Please submit again;Тэрмін дзеяння токена бяспекі скончыўся. Калі ласка, адправіце зноў
+Search results;Вынікі пошуку
+Login information;Даныя для ўваходу
+Please enter a valid phone number;Калі ласка, увядзіце карэктны нумар тэлефона
+Password must be at least 8 characters long;Пароль павінен утрымліваць не менш як 8 знакаў
+This field is required.;Гэта поле абавязковае.
+First name is required;Поле «Імя» абавязковае
+Last name is required;Поле «Прозвішча» абавязковае
+Please fill at least one filter to search;Запоўніце хаця б адзін фільтр для пошуку
+Delete account;Выдаліць уліковы запіс
+Confirm deletion;Пацверджанне выдалення
+Are you sure you want to delete your account permanently? This action cannot be undone;Сапраўды жадаеце назаўсёды выдаліць свой уліковы запіс? Гэта дзеянне нельга адмяніць
+Your account has been deleted;Ваш уліковы запіс выдалены
+Cancel;Скасаваць
+Delete;Выдаліць
+Max file size is 2 MB;Максімальны памер файла — 2 МБ
+Only JPEG, PNG or GIF images are allowed;Дазваляюцца толькі выявы JPEG, PNG або GIF
+The image must be at most eight hundred by eight hundred pixels;Выява павінна быць не больш за восемсот на восемсот пікселяў
+Photo deleted;Фатаграфію выдалена
+Upload photo;Загрузіць фатаграфію
+Delete photo;Выдаліць фатаграфію
+Profile photo;Профільная фатаграфія
+Reserve;Браніраваць
+Details;Падрабязнасці
+Finded events;Знойдзеныя падзеі
+Enter;Увядзіце
+Date range:;Дыяпазон дат:
+Capacity:;Колькасць месцаў:
+Min;Ад
+Max;Да
+Organization:;Арганізацыя:
+Location:;Лакацыя:
+Location;Лакацыя
+Type:;Тып:
+Basic information;Базавая інфармацыя
+Description;Апісанне
+Close;Закрыць
+Leave;Скасаваць удзел
+No reservations found;Браніраванняў не знойдзена
+Actions;Дзеянні
+Reserved events;Забраніраваныя падзеі
+My reservations;Мае браніраванні
+Your reservation has been cancelled;Ваша браніраванне скасавана
+You have no active reservation for this event;У вас няма актыўнага браніравання на гэтую падзею
+Event not found;Падзея не знойдзена
+Sorry, this event is already full;Прабачце, усе месцы на гэтую падзею ўжо заняты
+You have already reserved this event;Вы ўжо забраніравалі гэтую падзею
+You must be logged in to cancel your reservation;Каб скасаваць браніраванне, неабходна ўвайсці ў сістэму
+Your reservation has been successfully confirmed!;Ваша браніраванне паспяхова пацверджана!
+You need to be logged in to make a reservation;Каб зрабіць браніраванне, неабходна ўвайсці ў сістэму
+Reservation;Браніраванне
+Session expired, please log in again;Сеанс скончыўся, калі ласка, увайдзіце зноў
+Event photo(s);Фота падзеі
+No participants yet;Удзельнікаў пакуль няма
+Participants;Удзельнікі
+Verification code;Праверачны код
+Please enter the verification code sent to your email;Увядзіце код праверкі, дасланы на вашу электронную пошту
+Code must be 6 digits;Код павінен складацца з 6 лічбаў
+Verify;Праверыць
+Too many attempts. Try again later;Занадта шмат спроб. Паспрабуйце пазней
+You are temporarily blocked for 20 minutes;Вас часова заблакавалі на 20 хвілін
+Invalid or expired verification code;Несапраўдны або пратэрмінаваны код праверкі
+Verification session expired. Please register again;Сеанс праверкі скончыўся. Калі ласка, зарэгіструйцеся зноў
+Registration successful!;Рэгістрацыя паспяховая!
+Verification session expired. Please log in again;Сеанс праверкі скончыўся. Увайдзіце зноў
+Login successful!;Уваход выкананы паспяхова!
+Login failed;Уваход не ўдаўся
+Too many attempts. Please try again in %d minutes;Занадта шмат спроб. Паспрабуйце праз %d хвілін
+You have reached the limit of verification emails. Please wait 20 minutes;Вы дасягнулі ліміту лістоў для праверкі. Пачакайце 20 хвілін
+Failed to send verification email. Please try again later;Не ўдалося адправіць ліст для праверкі. Паспрабуйце пазней
+Verification code has been sent to your email;Код праверкі адпраўлены на вашу пошту
+Too many verification requests. Please wait 20 minutes;Занадта шмат запытаў на праверку. Пачакайце 20 хвілін
+Your login verification code:;Ваш код праверкі ўваходу:
+This code is valid for 5 minutes;Гэты код дзейнічае 5 хвілін
+Failed to send verification email;Не ўдалося адправіць ліст для праверкі
+Verification code sent to your email. Please check your inbox;Код праверкі адпраўлены на вашу пошту. Праверце скрыню
+Login verification;Праверка ўваходу
+Email verification;Праверка электроннай пошты
+Please enter the 6-digit verification code that was sent to your email address;Увядзіце 6-значны код праверкі, які быў дасланы на вашу электронную пошту
+Back to login;Вярнуцца да ўваходу
+Back to registration;Вярнуцца да рэгістрацыі
+Too many failed attempts. Try again at %s.;Занадта шмат няўдалых спроб. Паспрабуйце зноў у %s.
+Login verification code;Код праверкі ўваходу
+Welcome to our platform!;Вітаем на нашай платформе!
+Email verification code;Код праверкі электроннай пошты
+Your verification code is:;Ваш код праверкі:
+Password reset code;Код скіду пароля
+Password;Пароль
+Your password reset code:;Ваш код для скіду пароля:
+Send verification code;Адправіць код праверкі
+Reset password;Скід пароля
+Password reset verification;Праверка скіду пароля
+Create new password;Стварыць новы пароль
+New password;Новы пароль
+Please enter a new password;Увядзіце новы пароль
+Confirm password;Пацвердзіце пароль
+Please confirm your new password;Пацвердзіце свой новы пароль
+Passwords do not match;Паролі не супадаюць
+Save new password;Захаваць новы пароль
+Password successfully updated! You can now log in;Пароль паспяхова абноўлены! Цяпер можна ўваходзіць
+Failed to update password;Не атрымалася абнавіць пароль
+User with email '%s' not found;Карыстальнік з электроннай поштай «%s» не знойдзены
+Back to password reset;Вярнуцца да скіду пароля
+I am an organizer;Я — арганізатар
+Forgot password?;Забылі пароль?
+Verification successful! Please enter your new password;Праверка пройдзена! Увядзіце новы пароль
+Verification session expired. Please try again;Сеанс праверкі скончыўся. Паспрабуйце яшчэ раз
+Your email has been successfully updated!;Ваша электронная пошта паспяхова абноўлена!
+Back to account settings;Вярнуцца да наладаў уліковага запісу
+Email change confirmation;Пацвярджэнне змены электроннай пошты
+Confirm your new email;Пацвердзіце свой новы email
+Your verification code is:;Ваш код праверкі:
+Verification code sent to your new email;Код праверкі адпраўлены на вашу новую электронную пошту
+This email is already in use;Гэта электронная пошта ужо выкарыстоўваецца
+Organization deleted;Арганізацыю выдалена
+Create new organization;Стварыць новую арганізацыю
+My organizations;Мае арганізацыі
+You have no organizations yet;У вас яшчэ няма арганізацый
+Edit;Рэдагаваць
+View;Праглядзець
+Organization list;Спіс арганізацый
+Events;Падзеі
+Edit organization;Рэдагаваць арганізацыю
+Organizations;Арганізацыі
+Name;Назва
+Event deleted;Падзея выдалена
+You have no events yet;У вас яшчэ няма падзей
+Create new event;Стварыць новую падзею
+My events;Мае падзеі
+Type;Тып
+Starts at;Пачатак
+Ends at;Канец
+Capacity;Колькасць месцаў
+Organization;Арганізацыя
+Event list;Спіс падзей
+Notification sent to all participants;Апавяшчэнне адпраўлена ўсім удзельнікам
+Notify participants;Апавясціць удзельнікаў
+Enter organization name;Увядзіце назву арганізацыі
+Short description of your organization;Кароткае апісанне вашай арганізацыі
+Organization not found;Арганізацыю не знойдзена
+Responsible user not found;Адказнага карыстальніка не знойдзена
+Organization updated successfully!;Арганізацыю паспяхова абноўлена!
+Organization created successfully!;Арганізацыю паспяхова створана!
+Back to organization list;Вярнуцца да спісу арганізацый
+Edit organization;Рэдагаваць арганізацыю
+Creating new organization;Стварэнне новай арганізацыі
+Creating new event;Стварэнне новай падзеі
+Edit event;Рэдагаваць падзею
+Event details;Падрабязнасці аб падзеі
+Back to event list;Вярнуцца да спісу падзей
+Organization not found for this user;Для гэтага карыстальніка арганізацыю не знойдзена
+New participant joined your event;Новы ўдзельнік далучыўся да вашай падзеі
+has joined your event;далучыўся(лася) да вашай падзеі
+Reservation confirmed;Браніраванне пацверджана
+Your reservation for the event;Ваша браніраванне на падзею
+has been confirmed!;пацверджана!
+has left the event;пакінуў(ла) падзею
+You have cancelled your reservation for the event;Вы скасавалі браніраванне на падзею
+Participant left your event;Удзельнік пакінуў вашу падзею
+Reservation cancelled;Браніраванне скасавана
+Message:;Паведамленне:
+Please enter a message;Калі ласка, увядзіце паведамленне
+Enter your message here;Увядзіце паведамленне тут
+Message:;Паведамленне:
+User not logged in;Карыстальнік не ўвайшоў
+File must be smaller than 5 MB;Файл павінен быць меншы за 5 МБ
+Failed to upload image:;Не атрымалася загрузіць выяву:
+Send;Адправіць
+Please select an organization;Калі ласка, выберыце арганізацыю
+User ID required for EventForm;Для формы падзеі патрабуецца ID карыстальніка
+Event updated successfully!;Падзею паспяхова абноўлено!
+Event created successfully!;Падзею паспяхова створана!
+Enter event title;Увядзіце назву мерапрыемства
+Short description of the event;Кароткае апісанне мерапрыемства
+Type or select existing;Увядзіце або выберыце існуючы тып
+Capacity must be at least 1;Ёмкасць павінна быць не менш за 1
+Sport or select existing;Увядзіце або выберыце від спорту
+Location or select existing;Увядзіце або выберыце месца правядзення
+Media;Медыя
+My details;Мае звесткі
+Sport:;Спорт:
+Sport;Спорт
+Verify account deletion;Пацвердзіць выдаленне ўліковага запісу
+Verification code sent to your email;Код пацвярджэння адпраўлены на ваш адрас электроннай пошты
+Account deletion confirmation;Пацверджанне выдалення ўліковага запісу
+Confirm account deletion;Пацвердзіць выдаленне ўліковага запісу
+Your account has been permanently deleted;Ваш уліковы запіс быў назаўсёды выдалены
+Notification from organizer;Паведамленне ад арганізатара
+Event is full;Мерапрыемства запоўнена
+We could not send the confirmation email, please try again later;Не ўдалося адправіць ліст-пацверджанне, паспрабуйце пазней
+No popular events found;Папулярныя падзеі не былі знойдзены

@@ -1,0 +1,60 @@
+<div class="account-form-wrapper reservations">
+    <div class="account-card wide">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="form-title">{_'My organizations'}</h1>
+            <a href="{plink :Organization:Organization:create}" class="btn btn-success" style="margin-top: -3rem;">{_'Create new organization'}</a>
+        </div>
+        <section class="form-section">
+            <h2 class="section-title">{_'Organization list'}</h2>
+            <div n:snippet="organizationGrid" class="grid-1">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                        <tr>
+                            {foreach $fields as $name => $f}
+                                <th>{$f['label'] ?? ucfirst($name)}:</th>
+                            {/foreach}
+                            <th class="text-end" style="text-align: center !important;">{_'Actions'}:</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {if $organizations && count($organizations) > 0}
+                            {foreach $organizations as $organization}
+                                <tr>
+                                    {foreach $fields as $name => $f}
+                                        {var $getter = $f['getter'] ?? null}
+                                        <td>
+                                            {if $getter && method_exists($organization, $getter)}
+                                                {var $val = $organization->$getter()}
+                                                {if $val instanceof DateTimeInterface}
+                                                    {$val|date:'j. n. Y H:i'}
+                                                {elseif is_object($val) && method_exists($val, 'getName')}
+                                                    {$val->getName()}
+                                                {else}
+                                                    {$val}
+                                                {/if}
+                                            {else}
+                                                -
+                                            {/if}
+                                        </td>
+                                    {/foreach}
+                                    <td class="text-end">
+                                        <a href="{$editLink($organization->getId())}" class="btn btn-primary btn-sm">{_'Edit'}</a>
+                                        <a n:href="delete! id => $organization->getId()" class="btn btn-danger btn-sm">{_'Delete'}</a>
+                                    </td>
+                                </tr>
+                            {/foreach}
+                        {else}
+                            <tr>
+                                <td colspan="{count($fields) + 1}" class="text-center text-muted py-3">
+                                    {_'You have no organizations yet'}
+                                </td>
+                            </tr>
+                        {/if}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

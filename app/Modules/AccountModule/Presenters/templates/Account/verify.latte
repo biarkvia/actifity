@@ -1,0 +1,15 @@
+{block content}
+    <div class="account-card wide">
+        <h1>{$title}</h1>
+        <p>{_'Enter the verification code sent to your new email address'}</p>
+        {form $form}
+            <div class="form-row">
+                {label code /}
+            {input code, class => 'form-control'}
+            </div>
+            <div class="form-actions mt-3">
+                {input verify, class => 'btn btn-primary'}
+            </div>
+        {/form}
+    </div>
+{/block}

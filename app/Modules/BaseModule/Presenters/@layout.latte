@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+{varType string $lang}
+<html lang="{$lang}">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width">
+		{varType string|null $title}
+		<title>{$title ?? 'Actifity'} | Actifity</title>
+
+		{varType Nette\Assets\ViteMapper $viteMapper}
+		{var $asset = $viteMapper->getAsset('assets/main.js')}
+		{varType Nette\Assets\EntryAsset $asset}
+
+		{if $asset instanceof Nette\Assets\EntryAsset}
+			{varType Nette\Assets\EntryAsset $asset}
+
+			{foreach $asset->imports as $import}
+				{if $import instanceof Nette\Assets\StyleAsset}
+					<link rel="stylesheet" href="{$import->url}">
+				{/if}
+			{/foreach}
+		{/if}
+        {if $lang === 'be'}
+            <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap&subset=latin,cyrillic" rel="stylesheet">
+        {else}
+            <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        {/if}
+		<script type="module" src="{$asset->url}" crossorigin></script>
+	</head>
+	<body>
+	    <div class="layout-wrapper">
+            <header class="header">
+                <div class="logo">
+                    <a href="{link :Home:Home:default}">
+                        <img src="{$basePath}/actifity.png" alt="Logo" width="64" height="64">
+                    </a>
+                </div>
+                <div class="header-right">
+                    <a href="{link :Home:Home:default}" class="btn btn-link">{_'Home Page'}</a>
+                    <a href="{link :About:About:default}" class="btn btn-link">{_'About the app'}</a>
+                    {if $user->isLoggedIn()}
+                        <div class="user-menu">
+                            <details>
+                                <summary class="btn btn-primary user-menu__toggle">
+                                    {_'My account'}
+                                    <span class="icon" aria-hidden="true"><span></span></span>
+                                </summary>
+                                <ul class="menu" role="menu" aria-label="{_'Account menu'}">
+                                    <li role="none">
+                                        <a role="menuitem" href="{link :Account:Account:default}">{_'My account'}</a>
+                                    </li>
+                                    <li role="none">
+                                        <a role="menuitem" href="{link :Account:Account:edit}">{_'Edit account'}</a>
+                                    </li>
+                                    <li role="none">
+                                        <a role="menuitem" n:href="logout!">{_'Logout'}</a>
+                                    </li>
+                                </ul>
+                            </details>
+                        </div>
+                    {else}
+                        <div class="user-menu">
+                            <details>
+                                <summary class="btn btn-primary user-menu__toggle">
+                                    {_'Account'}
+                                    <span class="icon" aria-hidden="true"><span></span></span>
+                                </summary>
+                                <ul class="menu" role="menu" aria-label="{_'Account menu'}">
+                                    <li role="none">
+                                        <a role="menuitem" href="{link :Sign:Sign:default}">{_'Login'} </a>
+                                    </li>
+                                    <li role="none">
+                                        <a role="menuitem" href="{link :Register:Register:default}">{_'Register'}</a>
+                                    </li>
+                                </ul>
+                            </details>
+                        </div>
+                    {/if}
+                    <div class="user-menu lang-menu">
+                        <details>
+                            <summary class="btn btn-secondary user-menu__toggle" aria-haspopup="menu">
+                                {if $lang === 'cs'}{_'Czech'}{elseif $lang === 'en'}{_'English'}{elseif $lang === 'be'}{_'Belarusian'}{elseif $lang === 'de'}{_'German'}{/if}
+                                <span class="icon" aria-hidden="true"><span></span></span>
+                            </summary>
+                            <ul class="menu" role="menu" aria-label="{_'Language'}">
+                                <li role="none">
+                                    <a role="menuitem" href="{link changeLang! lang => 'cs'}" aria-current="{if $lang === 'cs'}true{else}false{/if}">{_'Czech'}</a>
+                                </li>
+                                <li role="none">
+                                    <a role="menuitem" href="{link changeLang! lang => 'en'}" aria-current="{if $lang === 'en'}true{else}false{/if}">{_'English'}</a>
+                                </li>
+                                <li role="none">
+                                    <a role="menuitem" href="{link changeLang! lang => 'be'}" aria-current="{if $lang === 'be'}true{else}false{/if}">{_'Belarusian'}</a>
+                                </li>
+                                <li role="none">
+                                    <a role="menuitem" href="{link changeLang! lang => 'de'}" aria-current="{if $lang === 'de'}true{else}false{/if}">{_'German'}</a>
+                                </li>
+                            </ul>
+                        </details>
+                    </div>
+                </div>
+            </header>
+            <div class="flash-container">
+                {foreach $flashes as $flash}
+                    <div class="flash {$flash->type}">
+                        {$flash->message}
+                    </div>
+                {/foreach}
+            </div>
+            <main class="main-content">
+                {include content}
+            </main>
+            <footer class="footer">
+                <div class="content-footer">
+                    <small>Actifity · {_'Project'} · {_'Author'}: <a href="mailto:slava.biarko@gmail.com">Viachaslau Biarko</a></small>
+                </div>
+            </footer>
+        </div>
+	</body>
+</html>
+
+{block scripts}{/block}

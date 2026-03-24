@@ -1,0 +1,241 @@
+{varType App\Models\Event[] $events}
+{varType App\Models\Event $event}
+{varType Nette\Utils\Paginator $paginator}
+
+{block content}
+    <div class="content-block reservations">
+        <h1 class="form-title" style="margin-top: 1.6rem">{_'Finded events'}</h1>
+        {if $events && count($events)}
+            <div class="reservation-grid">
+                {foreach $events as $event}
+                    <div class="reservation-card account-card">
+                        <div class="reservation-title">{$event->getTitle()}</div>
+                        <section class="form-section">
+                            {php $photos = $event->getPhotos() ?? []}
+                            <div class="event-photo-wrapper" data-photos="{=json_encode($photos)}">
+                                {if count($photos) > 1}
+                                    <span class="arrow-left">&lt;</span>
+                                {/if}
+                                {if $photos && count($photos)}
+                                    <img src="{$photos[0]}" alt="{$event->getTitle()}" class="event-photo">
+                                {else}
+                                    <img src="/uploads/events/default.png" alt="{$event->getTitle()}" class="event-photo no-modal">
+                                {/if}
+                                {if count($photos) > 1}
+                                    <span class="arrow-right">&gt;</span>
+                                {/if}
+                            </div>
+                            <div class="event-info">
+                                {if $event->getStartsAt() && $event->getEndsAt()}
+                                    <p><strong>{_'Date range:'}</strong><br>{$event->getStartsAt()|date:'j. n. Y H:i'} - {$event->getEndsAt()|date:'j. n. Y H:i'}
+                                    </p>
+                                {/if}
+                                 {if $event->getLocation()}
+                                    <p><strong>{_'Location:'}</strong><br>{$event->getLocation()->getName()}</p>
+                                {/if}
+                                {if $event->getSport()}
+                                    <p><strong>{_'Sport:'}</strong><br>{$event->getSport()->getName()}</p>
+                                {/if}
+                                {if $event->getOrganization()}
+                                    <p><strong>{_'Organization:'}</strong><br>{$event->getOrganization()->getName()}</p>
+                                {/if}
+                                <p><strong>{_'Capacity:'}</strong><br>{$event->getParticipants()->count()} / {$event->getCapacity()}</p>
+                            </div>
+                        </section>
+                        <div class="form-actions">
+                            {var $bl = $presenter->storeRequest()}
+
+                            <a href="{plink :Reservation:Reservation:view id => $event->getId(), backlink => $bl}" class="btn btn-secondary" data-detail-link>{_'Details'}</a>
+
+                            {if $user->isLoggedIn()}
+                                {if in_array($user->getId(), array_map(fn($u) => $u->getId(), $event->getParticipants()->toArray()))}
+                                    <a href="{plink :Reservation:Reservation:cancelReservation id => $event->getId(), backlink => $presenter->storeRequest()}" class="btn btn-danger">{_'Leave'}</a>
+                                {else}
+                                    <a href="{plink :Reservation:Reservation:reserve id => $event->getId(), backlink => $presenter->storeRequest()}" class="btn btn-primary">{_'Reserve'}</a>
+                                {/if}
+                            {else}
+                                <button class="btn btn-primary" disabled>{_'Reserve'}</button>
+                            {/if}
+                        </div>
+                    </div>
+                {/foreach}
+            </div>
+        {else}
+            <p>{_'No events found'}</p>
+        {/if}
+    </div>
+
+    <div id="photo-modal" class="modal-overlay" hidden>
+        <img id="photo-modal-img" src="" alt="Event photo" class="photo-modal-img">
+    </div>
+    {if $paginator->pageCount > 1}
+        <nav class="pagination-nav">
+            <ul class="pagination-list">
+                {if !$paginator->isFirst()}
+                    <li><a class="btn btn-secondary" href="{link this page => $paginator->page - 1}">&lt;</a></li>
+                {/if}
+                {if $paginator->pageCount <= 7}
+                    {for $i = 1; $i <= $paginator->pageCount; $i++}
+                        {if $i === $paginator->page}
+                            <li><span class="btn btn-primary active">{$i}</span></li>
+                        {else}
+                            <li><a class="btn btn-secondary" href="{link this page => $i}">{$i}</a></li>
+                        {/if}
+                    {/for}
+                {else}
+                    {if $paginator->page > 3}
+                        <li><a class="btn btn-secondary" href="{link this page => 1}">1</a></li>
+                        {if $paginator->page > 4}
+                            <li><span class="btn btn-secondary disabled">…</span></li>
+                        {/if}
+                    {/if}
+                    {for $i = max(1, $paginator->page - 1); $i <= min($paginator->pageCount, $paginator->page + 1); $i++}
+                        {if $i === $paginator->page}
+                            <li><span class="btn btn-primary active">{$i}</span></li>
+                        {else}
+                            <li><a class="btn btn-secondary" href="{link this page => $i}">{$i}</a></li>
+                        {/if}
+                    {/for}
+                    {if $paginator->page < $paginator->pageCount - 2}
+                        {if $paginator->page < $paginator->pageCount - 3}
+                            <li><span class="btn btn-secondary disabled">…</span></li>
+                        {/if}
+                        <li><a class="btn btn-secondary" href="{link this page => $paginator->pageCount}">{$paginator->pageCount}</a></li>
+                    {/if}
+                {/if}
+                {if !$paginator->isLast()}
+                    <li><a class="btn btn-secondary" href="{link this page => $paginator->page + 1}">&gt;</a></li>
+                {/if}
+            </ul>
+        </nav>
+    {/if}
+
+    <div id="event-detail-container"></div>
+{/block}
+
+{block scripts}
+    <script>
+        function initEventPhotoSlider(context = document) {
+            context.querySelectorAll('.event-photo-wrapper').forEach(wrapper => {
+                const photos = JSON.parse(wrapper.dataset.photos || '[]');
+                if (photos.length <= 1) return;
+
+                let index = 0;
+                const img = wrapper.querySelector('img');
+                const left = wrapper.querySelector('.arrow-left');
+                const right = wrapper.querySelector('.arrow-right');
+
+                const update = () => img.src = photos[index];
+
+                left.addEventListener('click', e => {
+                    e.stopPropagation();
+                    index = (index - 1 + photos.length) % photos.length;
+                    update();
+                });
+
+                right.addEventListener('click', e => {
+                    e.stopPropagation();
+                    index = (index + 1) % photos.length;
+                    update();
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const photoModal = document.getElementById('photo-modal');
+            const photoModalImg = document.getElementById('photo-modal-img');
+
+            const openPhoto = src => {
+                photoModalImg.src = src;
+                photoModal.hidden = false;
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closePhoto = () => {
+                photoModal.hidden = true;
+                photoModalImg.src = '';
+                document.body.style.overflow = '';
+            };
+
+            document.addEventListener('click', e => {
+                const img = e.target.closest('.event-photo');
+                if (img && !img.classList.contains('no-modal')) {
+                    openPhoto(img.currentSrc || img.src);
+                }
+            });
+
+            if (photoModal) {
+                photoModal.addEventListener('click', e => {
+                    if (e.target === photoModal) closePhoto();
+                });
+            }
+
+            const detailContainer = document.getElementById('event-detail-container');
+
+            document.addEventListener('click', async e => {
+                const link = e.target.closest('[data-detail-link]');
+                if (!link) return;
+
+                e.preventDefault();
+
+                try {
+                    const response = await fetch(link.href, {
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    const html = await response.text();
+
+                    detailContainer.innerHTML = html;
+
+                    initEventPhotoSlider(detailContainer);
+
+                    const overlay = detailContainer.querySelector('#event-detail-overlay');
+                    overlay.hidden = false;
+                    document.body.style.overflow = 'hidden';
+
+                    const closeBtn = overlay.querySelector('[data-close]');
+                    const closeModal = () => {
+                        overlay.hidden = true;
+                        document.body.style.overflow = '';
+                        detailContainer.innerHTML = '';
+                    };
+
+                    closeBtn.addEventListener('click', closeModal);
+                    overlay.addEventListener('click', ev => {
+                        if (ev.target === overlay) closeModal();
+                    });
+                    document.addEventListener('keydown', ev => {
+                        if (!overlay.hidden && ev.key === 'Escape') closeModal();
+                    });
+                } catch (err) {
+                    console.error('Failed to load event detail', err);
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.event-photo-wrapper').forEach(wrapper => {
+                const photos = JSON.parse(wrapper.dataset.photos || '[]');
+                if (photos.length <= 1) return;
+
+                let index = 0;
+                const img = wrapper.querySelector('img');
+                const left = wrapper.querySelector('.arrow-left');
+                const right = wrapper.querySelector('.arrow-right');
+
+                const update = () => img.src = photos[index];
+
+                left.addEventListener('click', e => {
+                    e.stopPropagation();
+                    index = (index - 1 + photos.length) % photos.length;
+                    update();
+                });
+
+                right.addEventListener('click', e => {
+                    e.stopPropagation();
+                    index = (index + 1) % photos.length;
+                    update();
+                });
+            });
+        });
+    </script>
+{/block}

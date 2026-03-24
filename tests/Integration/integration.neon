@@ -1,0 +1,35 @@
+extensions:
+    doctrineDbalConfig: App\DI\DoctrineDbalConfigurator
+    nettrine.dbal: Nettrine\DBAL\DI\DbalExtension
+    nettrine.orm: Nettrine\ORM\DI\OrmExtension
+    nettrine.migrations: Nettrine\Migrations\DI\MigrationsExtension
+    doctrineSnakeCase: App\Core\DoctrineSnakeCaseExtension
+    apiRouter: Contributte\ApiRouter\DI\ApiRouterExtension
+
+nettrine.dbal:
+    connections:
+        default:
+            driver: pdo_mysql
+            host: 127.0.0.1
+            port: 3306
+            dbname: actifity
+            user: root
+            password: ''
+            charset: utf8mb4
+            serverVersion: '8.0'
+
+nettrine.orm:
+    managers:
+        default:
+            connection: default
+            mapping:
+                App\Models:
+                    type: attributes
+                    directories:
+                        - %appDir%/Models
+                    namespace: App\Models
+
+nettrine.migrations:
+    directories:
+        App\Migrations: %rootDir%/migrations
+    table: doctrine_migration_versions

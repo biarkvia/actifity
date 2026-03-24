@@ -1,0 +1,31 @@
+{varType Nette\Application\UI\Form $form}
+
+<div class="account-form-wrapper">
+    {form $form, class => 'account-edit-form', novalidate => true}
+        <div class="account-card wide">
+            <h1 class="form-title">{_'Login'}</h1>
+            <section class="form-section">
+                <h2 class="section-title">{_'Login information'}</h2>
+                <div class="grid-1">
+                    <div class="form-row">
+                        {label email, class => $form['email']->isRequired() ? 'required-label' : null /}
+                        {$form['email']->getControl()}
+                        <span n:ifcontent class="form-error-inline">{$form['email']->error}</span>
+                    </div>
+                    <div class="form-row">
+                        {label password, class => $form['password']->isRequired() ? 'required-label' : null /}
+                        {$form['password']->getControl()}
+                        <span n:ifcontent class="form-error-inline">{$form['password']->error}</span>
+                    </div>
+                </div>
+            </section>
+            <div class="form-actions">
+                <a href="{link :Home:Home:default}" class="btn btn-danger">{_'Go to Home'}</a>
+                {input send, class => 'btn btn-primary'}
+            </div>
+            <div class="form-actions">
+                <a href="{link :Sign:Sign:reset}" class="btn btn-link">{_'Forgot password?'}</a>
+            </div>
+        </div>
+    {/form}
+</div>

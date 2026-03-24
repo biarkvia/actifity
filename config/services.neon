@@ -1,0 +1,78 @@
+services:
+    - App\Security\UserAuthenticator
+    - App\Console\RouterDumpCommand
+
+    doctrine.metadataCache:
+        factory: Symfony\Component\Cache\Adapter\FilesystemAdapter('metadata', 0, '%tempDir%/cache/doctrine')
+        autowired: false
+
+    doctrine.queryCache:
+        factory: Symfony\Component\Cache\Adapter\FilesystemAdapter('query', 0, '%tempDir%/cache/doctrine')
+        autowired: false
+
+    doctrine.resultCache:
+        factory: Symfony\Component\Cache\Adapter\FilesystemAdapter('results', 0, '%tempDir%/cache/doctrine')
+        autowired: false
+
+    router:
+        factory: App\Core\RouterFactory::createRouter
+        type: Nette\Routing\Router
+
+    viteMapper: Nette\Assets\ViteMapper('/dist', '%rootDir%/www/dist', '%rootDir%/www/dist/.vite/manifest.json')
+
+    translator:
+        factory: [App\Core\TranslatorFactory::create, 'en']
+        autowired: true
+        type: Nette\Localization\Translator
+
+    eventManager: App\Managers\EventManager
+
+    loginAttemptManager: App\Managers\LoginAttemptManager
+
+    userManager: App\Managers\UserManager
+
+    accountForm: App\Modules\AccountModule\Forms\AccountForm
+
+    eventSearchForm: App\Modules\HomeModule\Forms\EventSearchForm
+
+    registerForm: App\Modules\RegisterModule\Forms\RegisterForm
+
+    signForm: App\Modules\SignModule\Forms\SignForm
+
+    resetPasswordForm: App\Modules\SignModule\Forms\ResetPasswordForm
+
+    newPasswordForm: App\Modules\SignModule\Forms\NewPasswordForm
+
+    verifyForm: App\Modules\RegisterModule\Forms\VerifyForm
+
+# SMTP credentials are hard-coded here only for demonstration purposes.
+# In production, these values are provided via environment variables or secrets
+# and are NEVER stored in the repository.
+
+    mail.mailer:
+        factory: Nette\Mail\SmtpMailer(
+            host: 'smtp.gmail.com',
+            username: '',
+            password: '',
+            port: 587,
+            encryption: 'tls'
+        )
+
+#    mail.mailer:
+#       factory: Nette\Mail\SmtpMailer(%smtpConfig%)
+
+#parameters:
+#   smtpConfig:
+#       host: 'smtp.gmail.com'
+#       username: %env(SMTP_USERNAME)%
+#       password: %env(SMTP_PASSWORD)%
+#       port: 587
+#       encryption: 'tls'
+
+    organizationManager: App\Managers\OrganizationManager
+
+    organizationForm: App\Modules\OrganizationModule\Forms\OrganizationForm
+
+    eventForm: App\Modules\EventModule\Forms\EventForm
+
+    - App\Modules\RegisterModule\Presenters\RegisterPresenter

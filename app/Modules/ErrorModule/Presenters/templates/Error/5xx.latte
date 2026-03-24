@@ -1,0 +1,25 @@
+{layout none}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>{_'Server Error'}</title>
+    <style>
+        body { color: #333; background: white; width: 500px; margin: 100px auto; font: 20px/1.5 sans-serif }
+        h1 { font: bold 47px/1.5 sans-serif; margin: .6em 0 }
+        p { margin: 1.5em 0 }
+        small { color: gray }
+    </style>
+</head>
+<body>
+<h1>{_'Server Error'}</h1>
+
+<p>{_'We\'re sorry! Something went wrong on our side. Please try again later.'}</p>
+
+{varType int $httpCode}
+{ifset $httpCode}
+    <p><small>{_'Error %httpCode%', ['httpCode' => $httpCode]}</small></p>
+{/ifset}
+</body>
+</html>

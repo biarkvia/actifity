@@ -1,0 +1,6 @@
+application:
+    mapping:
+        *: App\Modules\*Module\Presenters\*Presenter
+
+session:
+    autoStart: yes

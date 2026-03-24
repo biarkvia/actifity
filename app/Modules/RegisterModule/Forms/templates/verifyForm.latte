@@ -1,0 +1,45 @@
+{varType Nette\Application\UI\Form $form}
+
+<div class="account-form-wrapper">
+    {form $form, class => 'account-edit-form', novalidate => true}
+        <div class="account-card wide">
+            <h1 class="form-title">
+                {if $mode === 'login'}
+                    {_'Login verification'}
+                {elseif $mode === 'reset_verification'}
+                    {_'Password reset verification'}
+                {elseif $mode === 'change_email'}
+                    {_'Email change confirmation'}
+                {elseif $mode === 'delete_account'}
+                    {_'Account deletion confirmation'}
+                {else}
+                    {_'Email verification'}
+                {/if}
+            </h1>
+            <section class="form-section">
+                <p class="text-muted" style="margin-bottom: 1rem;">{_ 'Please enter the 6-digit verification code that was sent to your email address'}</p>
+                <div class="grid-1">
+                    <div class="form-row">
+                        {label code, class => $form['code']->isRequired() ? 'required-label' : null /}
+                        {$form['code']->getControl()}
+                        <span n:ifcontent class="form-error-inline">{$form['code']->error}</span>
+                    </div>
+                </div>
+            </section>
+            <div class="form-actions">
+                {if $mode === 'login'}
+                    <a href="{link :Sign:Sign:default}" class="btn btn-secondary">{_'Back to login'}</a>
+                {elseif $mode === 'reset_verification'}
+                    <a href="{link :Sign:Sign:reset}" class="btn btn-secondary">{_'Back to password reset'}</a>
+                {elseif $mode === 'change_email'}
+                    <a href="{link :Account:Account:edit}" class="btn btn-secondary">{_'Back to account settings'}</a>
+                {elseif $mode === 'delete_account'}
+                    <a href="{link :Account:Account:edit}" class="btn btn-secondary">{_'Back to account settings'}</a>
+                {else}
+                    <a href="{link :Register:Register:default}" class="btn btn-secondary">{_'Back to registration'}</a>
+                {/if}
+                {input verify, class => 'btn btn-primary'}
+            </div>
+        </div>
+    {/form}
+</div>

@@ -1,0 +1,41 @@
+{block content}
+    <div class="account-tabs">
+        <ul class="tabs">
+            <li>
+                <a n:href="this tab=>'data'"class="{if $activeTab === 'data'}active{/if}">{_'My details'}</a>
+            </li>
+            <li>
+                <a n:href="this tab=>'reservations'"class="{if $activeTab === 'reservations'}active{/if}">{_'My reservations'}</a>
+            </li>
+            {if $isOrganizer}
+                <li>
+                    <a n:href="this tab=>'organizations'" class="{if $activeTab === 'organizations'}active{/if}">{_'My organizations'}</a>
+                </li>
+                {if $hasOrganization}
+                    <li>
+                        <a n:href="this tab=>'events'" class="{if $activeTab === 'events'}active{/if}">{_'My events'}</a>
+                    </li>
+                {/if}
+            {/if}
+        </ul>
+        <div class="tab-content">
+            {if $activeTab === 'data'}
+                <div class="card shadow-sm p-4">
+                    {include '../../../../AccountModule/Forms/templates/accountForm.latte', form => $form, readonly => true}
+                </div>
+            {elseif $activeTab === 'reservations'}
+                <div class="card shadow-sm p-4">
+                    {control reservationGrid}
+                </div>
+            {elseif $activeTab === 'organizations'}
+                <div class="card shadow-sm p-4">
+                    {control organizationGrid}
+                </div>
+            {elseif $activeTab === 'events'}
+                <div class="card shadow-sm p-4">
+                    {control eventGrid}
+                </div>
+            {/if}
+        </div>
+    </div>
+{/block}

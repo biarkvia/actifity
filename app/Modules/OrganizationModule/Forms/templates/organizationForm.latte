@@ -1,0 +1,36 @@
+{varType Nette\Application\UI\Form $form}
+
+<div class="account-form-wrapper">
+    {form $form, class => 'account-edit-form', novalidate => true}
+        <div class="account-card wide">
+            <h1 class="form-title">
+                {if $isEdit}
+                    {_'Edit organization'}
+                {else}
+                    {_'Creating new organization'}
+                {/if}
+            </h1>
+            <section class="form-section">
+                <h2 class="section-title">{_'Basic information'}</h2>
+                <div class="grid-1">
+                    {include #fieldRow, name => 'name'}
+                    {include #fieldRow, name => 'description'}
+                </div>
+            </section>
+            <div class="form-actions">
+                <a href="{link :Account:Account:default, tab => 'organizations'}" class="btn btn-default">{_'Back to organization list'}</a>
+                {input save, class => 'btn btn-primary'}
+            </div>
+        </div>
+    {/form}
+</div>
+
+{define #fieldRow, string $name}
+    <div class="form-row field">
+        <div class="field-body">
+            {label $name /}
+            {$form[$name]->getControl()}
+            <span n:ifcontent class="form-error-inline">{$form[$name]->error}</span>
+        </div>
+    </div>
+{/define}

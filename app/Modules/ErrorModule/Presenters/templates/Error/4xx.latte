@@ -1,0 +1,7 @@
+{block content}
+<h1 n:block=title>{_'Oops...'}</h1>
+
+<p>{_'Your browser sent a request that this server could not understand or process.'}</p>
+
+{varType int $httpCode}
+<p><small>{_'error %httpCode%', ['httpCode' => $httpCode]}</small></p>

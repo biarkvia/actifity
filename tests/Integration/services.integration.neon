@@ -1,0 +1,5 @@
+services:
+    translator:
+        factory: App\Core\DummyTranslator
+        autowired: yes
+        type: Nette\Localization\Translator

@@ -1,0 +1,238 @@
+<div class="search-form-wrapper">
+    {form eventSearchForm}
+        <div class="search-form-input">
+            {input query}
+        </div>
+        <details class="user-menu advanced-filters">
+            <summary class="btn btn-secondary user-menu__toggle advanced-filters-summary">
+                {_'Advanced filters'}
+                <span class="icon" aria-hidden="true"><span></span></span>
+                <button type="button" title="{_'Reset filters'}" aria-label="{_'Reset filters'}" class="reset-filters-btn js-hidden">
+                    <img src="{$basePath}/trash.svg" alt="" width="16" height="16">
+                </button>
+            </summary>
+            <div class="filters-inner">
+                <div class="filter-inner">
+                    <label>{_'Sport:'}</label>
+                    <div class="chips-input-wrapper" data-ms-target="frm-eventSearchForm-sport" data-placeholder="{$translator->translate('Select')}" tabindex="0">
+                        <div class="chips-container" data-ms-chips></div>
+                        <div class="ms-menu" hidden>
+                            <ul class="ms-options">
+                                {if $sports}
+                                    {foreach $sports as $value => $label}
+                                        <li class="ms-option" data-value="{$value}"><span>{$label}</span></li>
+                                    {/foreach}
+                                {else}
+                                    <li><em style="color:#999;">(no sports available)</em></li>
+                                {/if}
+                            </ul>
+                        </div>
+                    </div>
+                    {input sport}
+                </div>
+                <div class="filter-inner">
+                    <label>{_'Location:'}</label>
+                    <div class="chips-input-wrapper" data-ms-target="frm-eventSearchForm-location" data-placeholder="{$translator->translate('Select')}" tabindex="0">
+                        <div class="chips-container" data-ms-chips></div>
+                        <div class="ms-menu" hidden>
+                            <ul class="ms-options">
+                                {if $locations}
+                                    {foreach $locations as $value => $label}
+                                        <li class="ms-option" data-value="{$value}"><span>{$label}</span></li>
+                                    {/foreach}
+                                {else}
+                                    <li><em style="color:#999;">(no locations available)</em></li>
+                                {/if}
+                            </ul>
+                        </div>
+                    </div>
+                    {input location}
+                </div>
+                <div class="filter-inner">
+                    <label for="frm-eventSearchForm-organization">{_'Organization:'}</label>
+                    {input organization, class => 'organization-input'}
+                </div>
+                <div class="filter-inner">
+                    <label>{_'Capacity:'}</label>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        {input capacityMin, class => 'capacity-input'}
+                        <span>-</span>
+                        {input capacityMax, class => 'capacity-input'}
+                    </div>
+                </div>
+                <div class="filter-inner">
+                    <label>{_'Date range:'}</label>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        {input dateFrom}
+                        <span>-</span>
+                        {input dateTo}
+                    </div>
+                </div>
+            </div>
+        </details>
+        <div class="search-button-wrapper">
+            {input search}
+        </div>
+    {/form}
+</div>
+
+{block scripts}
+    <script>
+        (() => {
+            function initChipsInput(root) {
+                const chipsBox = root.querySelector('[data-ms-chips]');
+                const menu = root.querySelector('.ms-menu');
+                const options = [...root.querySelectorAll('.ms-option')];
+                const hiddenSelect = document.getElementById(root.dataset.msTarget) || root.querySelector('select[name]');
+                if (!hiddenSelect) return;
+
+                const MAX_CHIPS = 5;
+                const placeholder = root.dataset.placeholder || 'Vybrat';
+                const labelOf = v => options.find(o => o.dataset.value === String(v))?.textContent.trim() ?? v;
+
+                function renderChips(values) {
+                    if (values.length) {
+                        chipsBox.innerHTML = values
+                            .map(v => (
+                                '<span class="chip" data-value="' + v + '">' +
+                                labelOf(v) +
+                                ' <button type="button" data-value="' + v + '">×</button></span>'
+                            ))
+                            .join('');
+                    } else {
+                        chipsBox.innerHTML = '<span class="chips-placeholder">' + placeholder + '</span>';
+                    }
+                }
+
+                function syncToSelect(values) {
+                    const valSet = new Set(values.map(String));
+                    [...hiddenSelect.options].forEach(opt => opt.selected = valSet.has(opt.value));
+                }
+
+                const currentValues = () => [...chipsBox.querySelectorAll('.chip')].map(ch => ch.dataset.value);
+
+                const openMenu = () => {
+                    const existing = document.querySelector('.ms-menu[data-detached="1"]');
+                    if (existing) existing.remove();
+
+                    const rect = root.getBoundingClientRect();
+                    const clone = menu.cloneNode(true);
+                    clone.hidden = false;
+                    clone.classList.add('show');
+                    clone.dataset.detached = '1';
+                    document.body.appendChild(clone);
+
+                    Object.assign(clone.style, {
+                        position: 'absolute',
+                        top: `${ rect.bottom + window.scrollY}px`,
+                        left: `${ rect.left + window.scrollX}px`,
+                        zIndex: '999999',
+                        background: '#fff',
+                        border: '1px solid #ddd',
+                        borderRadius: '0.75rem',
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
+                        maxHeight: '260px',
+                        overflowY: 'auto',
+                        padding: '0.35rem 0'
+                    });
+
+                    clone.querySelectorAll('.ms-option').forEach(opt => {
+                        opt.addEventListener('click', e => {
+                            e.stopPropagation();
+                            const v = opt.dataset.value;
+                            const vals = currentValues();
+                            if (!vals.includes(v)) {
+                                vals.push(v);
+                                renderChips(vals);
+                                syncToSelect(vals);
+                                checkFilters();
+                            }
+                            clone.remove();
+                        });
+                    });
+
+                    document.addEventListener('click', function handler(e) {
+                        if (!clone.contains(e.target) && !root.contains(e.target)) {
+                            clone.remove();
+                            document.removeEventListener('click', handler);
+                        }
+                    });
+                };
+
+                root.addEventListener('click', e => {
+                    e.stopPropagation();
+                    openMenu();
+                });
+
+                chipsBox.addEventListener('click', e => {
+                    const btn = e.target.closest('button[data-value]');
+                    if (!btn) return;
+                    e.stopPropagation();
+                    const vals = currentValues().filter(x => x !== btn.dataset.value);
+                    renderChips(vals);
+                    syncToSelect(vals);
+                    checkFilters();
+                });
+
+                const selected = [...hiddenSelect.selectedOptions].map(o => o.value);
+                renderChips(selected);
+            }
+
+            document.querySelectorAll('.chips-input-wrapper').forEach(initChipsInput);
+
+            const form = document.querySelector('#frm-eventSearchForm');
+            const resetBtn = form?.querySelector('.advanced-filters-summary button[title]');
+            if (!form || !resetBtn) return;
+
+            const inputs = form.querySelectorAll('input, select, textarea');
+
+            function checkFilters() {
+                const hasValue = [...inputs].some(el => {
+                    if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button') return false;
+                    if (el.type === 'checkbox' || el.type === 'radio') return el.checked;
+                    return el.value && el.value.trim() !== '';
+                });
+
+                const hasChips = !!document.querySelector('.chip[data-value]');
+                const shouldShow = hasValue || hasChips;
+
+                if (shouldShow) {
+                    resetBtn.classList.remove('js-hidden');
+                    resetBtn.classList.add('visible');
+                } else {
+                    resetBtn.classList.remove('visible');
+                    resetBtn.classList.add('js-hidden');
+                }
+            }
+
+            function resetFilters() {
+                inputs.forEach(el => {
+                    if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button') return;
+                    if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
+                    else el.value = '';
+                });
+
+                document.querySelectorAll('[data-ms-chips]').forEach(chipsBox => {
+                    const root = chipsBox.closest('.chips-input-wrapper');
+                    const ph = root?.dataset.placeholder || 'Vybrat';
+                    chipsBox.innerHTML = '<span class="chips-placeholder">' + ph + '</span>';
+
+                    const hiddenSelect = document.getElementById(root.dataset.msTarget) || root.querySelector('select[name]');
+                    if (hiddenSelect) {
+                        [...hiddenSelect.options].forEach(opt => opt.selected = false);
+                    }
+                });
+
+                checkFilters();
+            }
+
+            inputs.forEach(el => el.addEventListener('input', checkFilters));
+            resetBtn.addEventListener('click', resetFilters);
+
+            window.addEventListener('load', () => {
+                resetBtn.classList.remove('js-hidden');
+                checkFilters();
+            });
+        })();
+    </script>
+{/block}

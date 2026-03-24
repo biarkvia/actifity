@@ -1,0 +1,8 @@
+node_modules
+vendor
+temp/cache
+.git
+.gitignore
+*.zip
+*.tar
+*.log

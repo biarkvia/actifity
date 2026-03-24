@@ -1,0 +1,81 @@
+{varType Nette\Application\UI\Form $form}
+
+<div class="account-form-wrapper">
+    {form $form, class => 'account-edit-form', novalidate => true}
+        <div class="account-card wide">
+            <h1 class="form-title">
+                {if $isEdit}
+                    {_'Edit event'}
+                {else}
+                    {_'Creating new event'}
+                {/if}
+            </h1>
+            <section class="form-section">
+                <h2 class="section-title">{_'Basic information'}</h2>
+                <div class="grid-1">
+                    {include #fieldRow, name => 'title'}
+                    {include #fieldRow, name => 'description'}
+                    <div class="form-row field">
+                            <div class="field-body">
+                                <label for="frm-eventForm-organization">{_'Organization:'}</label>
+                                <select n:name="organization" id="frm-eventForm-organization" class="form-input like-text">
+                                    <option value="">{_'Select'}</option>
+                                    {foreach $form['organization']->getItems() as $k => $label}
+                                        <option value="{$k}" {if $form['organization']->getValue() == $k}selected{/if}>{$label}</option>
+                                    {/foreach}
+                                </select>
+                            </div>
+                    </div>
+                    {include #fieldRow, name => 'type'}
+                    <datalist id="event-types">
+                        {foreach json_decode($form['type']->getControl()->getAttribute('data-types')) as $val}
+                        <option value="{$val}">
+                            {/foreach}
+                    </datalist>
+                    {include #fieldRow, name => 'capacity'}
+                </div>
+            </section>
+                <section class="form-section">
+                <h2 class="section-title">{_'Event details'}</h2>
+                <div class="grid-1">
+                    {include #fieldRow, name => 'location'}
+                    <datalist id="event-locations">
+                        {foreach json_decode($form['location']->getControl()->getAttribute('data-locations')) as $val}
+                            <option value="{$val}">
+                        {/foreach}
+                    </datalist>
+                    {include #fieldRow, name => 'sport'}
+                    <datalist id="event-sports">
+                        {foreach json_decode($form['sport']->getControl()->getAttribute('data-sports')) as $val}
+                            <option value="{$val}">
+                        {/foreach}
+                    </datalist>
+                </div>
+                <div class="grid-2" style="margin-top: 1rem">
+                    {include #fieldRow, name => 'startsAt'}
+                    {include #fieldRow, name => 'endsAt'}
+                </div>
+            </section>
+            <section class="form-section">
+                <h2 class="section-title">{_'Media'}</h2>
+                <div class="grid-1">
+                    {include #fieldRow, name => 'photos'}
+                </div>
+            </section>
+            <div class="form-actions">
+                <a href="{link :Account:Account:default, tab => 'events'}" class="btn btn-default">{_'Back to event list'}</a>
+                {input save, class => 'btn btn-primary'}
+            </div>
+        </div>
+    {/form}
+</div>
+
+{define #fieldRow, string $name}
+    <div class="form-row field">
+        <div class="field-body">
+            {label $name /}
+            {$form[$name]->getControl()}
+            <span n:ifcontent class="form-error-inline">{$form[$name]->error}</span>
+        </div>
+    </div>
+{/define}

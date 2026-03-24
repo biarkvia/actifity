@@ -1,0 +1,194 @@
+{varType Nette\Application\UI\Form $form}
+{ifset $readonly}{else}{var $readonly = false}{/ifset}
+
+<div class="account-form-wrapper">
+    {form $form, class => 'account-edit-form', novalidate => true}
+        <div class="account-card wide">
+            <h1 class="form-title">{_'My details'}</h1>
+            <section class="form-section">
+                <h2 class="section-title">{_'Profile photo'}</h2>
+                <div class="grid-1">
+                    {include #fieldRow, name => 'photo'}
+                </div>
+            </section>
+            <section class="form-section">
+                <h2 class="section-title">{_'Personal information'}</h2>
+                <div class="grid-2">
+                    {include #fieldRow, name => 'firstName', icon => 'user'}
+                    {include #fieldRow, name => 'lastName'}
+                </div>
+            </section>
+            <section class="form-section">
+                <h2 class="section-title">{_'Contacts'}</h2>
+                <div class="grid-1">
+                    {include #fieldRow, name => 'email', icon => 'email'}
+                    {include #fieldRow, name => 'phone', icon => 'phone'}
+                </div>
+            </section>
+            <div class="form-actions">
+                {if $readonly}
+                    <a href="{link :Home:Home:default}" class="btn btn-default">{_'Go to Home'}</a>
+                    <a href="{link edit}" class="btn btn-primary">{_'Edit account'}</a>
+                {else}
+                    <a href="{link :Home:Home:default}" class="btn btn-default">{_'Go to Home'}</a>
+                    <a href="#" class="btn btn-danger js-delete-open" data-confirm="{_'Are you sure you want to delete your account permanently? This action cannot be undone.'}">{_'Delete account'}</a>
+                    {input save, class => 'btn btn-primary'}
+                {/if}
+            </div>
+        </div>
+    {/form}
+</div>
+
+{define #fieldRow, string $name, ?string $icon = null}
+    {if $name === 'photo'}
+        <div class="form-row field photo-field">
+            <div class="field-body">
+                {if $readonly}
+                    {if $currentPhoto}
+                        <img id="photo-preview" src="{$currentPhoto}" alt="{_'Profile photo'}" class="photo-img{if $currentPhoto === '/uploads/users/default.png'} no-modal{/if} mt-2">
+                    {/if}
+                {else}
+                    {if $currentPhoto && $currentPhoto !== '/uploads/users/default.png'}
+                        <img id="photo-preview" src="{$currentPhoto}" alt="{_'Profile photo'}" class="photo-img mt-2">
+                    {/if}
+                {/if}
+                {if !$readonly}
+                    {$form['photo']->getControl()->addAttributes(['accept' => 'image/*','id' => 'photo-upload','class' => 'photo-input'])}
+                    <span n:ifcontent class="form-error-inline">{$form['photo']->error}</span>
+                    <div class="photo-actions">
+                        <button type="button" class="btn btn-default {if $readonly}mt-2{elseif $currentPhoto && $currentPhoto !== '/uploads/users/default.png'}mt-4{else}mt-2{/if} mb-1" id="photo-upload-btn">
+                            {_'Upload photo'}
+                        </button>
+                    </div>
+
+                    {if $currentPhoto && $currentPhoto !== '/uploads/users/default.png'}
+                        <div class="photo-actions">
+                            <button type="button" class="btn btn-danger mt-3" id="photo-delete-btn" data-href="{link deletePhoto!}">
+                                {_'Delete photo'}
+                            </button>
+                        </div>
+                    {/if}
+                {/if}
+            </div>
+        </div>
+    {else}
+        <div class="form-row field{if $readonly && $icon} has-icon{/if}">
+            {if $readonly && $icon}
+                <span class="field-icon" data-icon="{$icon}" aria-hidden="true"></span>
+            {/if}
+            <div class="field-body">
+                {if $readonly}
+                    <div class="form-static">{$form[$name]->getValue() ?: '-'}</div>
+                {else}
+                    {label $name /}
+                    {$form[$name]->getControl()}
+                    <span n:ifcontent class="form-error-inline">{$form[$name]->error}</span>
+                {/if}
+            </div>
+        </div>
+    {/if}
+
+    <div id="photo-modal" class="modal-overlay" hidden>
+        <img id="photo-modal-img" src="" alt="Profile photo" class="photo-modal-img">
+    </div>
+{/define}
+
+<div id="delete-confirm-overlay" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="delete-confirm-title">
+    <div class="account-card modal-card" role="document">
+        <h2 id="delete-confirm-title" class="form-subtitle mb-4">{_'Confirm deletion'}</h2>
+        <p class="modal-text">{_'Are you sure you want to delete your account permanently? This action cannot be undone'}</p>
+        <div class="form-actions">
+            <button type="button" class="btn btn-default" data-cancel>{_'Cancel'}</button>
+            <a n:href="deleteAccountRequest!" class="btn btn-danger" data-ok>{_'Delete account'}</a>
+        </div>
+    </div>
+</div>
+
+{block scripts}
+    <script>
+        (() => {
+            const input  = document.getElementById('photo-upload');
+            const btn = document.getElementById('photo-upload-btn');
+            const preview = document.getElementById('photo-preview');
+
+            if (btn && input) {
+                btn.addEventListener('click', () => input.click());
+            }
+            if (input && preview) {
+                input.addEventListener('change', () => {
+                    const f = input.files?.[0];
+                    if (!f) return;
+                    const reader = new FileReader();
+                    reader.onload = e => { preview.src = e.target?.result; };
+                    reader.readAsDataURL(f);
+                });
+            }
+
+            const deleteBtn = document.getElementById('photo-delete-btn');
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', () => {
+                    const href = deleteBtn.dataset.href;
+                    if (href) {
+                        window.location.href = href;
+                    }
+                });
+            }
+
+            const modal = document.getElementById('delete-confirm-overlay');
+            const cancelBtn = modal?.querySelector('[data-cancel]');
+            const openers = document.querySelectorAll('.js-delete-open');
+
+            openers.forEach(btn => {
+                btn.addEventListener('click', e => {
+                    e.preventDefault();
+                    modal.hidden = false;
+                    cancelBtn?.focus();
+                });
+            });
+
+            cancelBtn?.addEventListener('click', () => {
+                modal.hidden = true;
+            });
+
+            modal?.addEventListener('click', e => {
+                if (e.target === modal) modal.hidden = true;
+            });
+
+            document.addEventListener('keydown', e => {
+                if (!modal.hidden && e.key === 'Escape') modal.hidden = true;
+            });
+        })();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('photo-modal');
+            const modalImg = document.getElementById('photo-modal-img');
+
+            const openPhoto = src => {
+                modalImg.src = src;
+                modal.hidden = false;
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closePhoto = () => {
+                modal.hidden = true;
+                modalImg.src = '';
+                document.body.style.overflow = '';
+            };
+
+            document.addEventListener('click', e => {
+                const img = e.target.closest('.photo-img');
+                if (img && !img.classList.contains('no-modal')) {
+                    openPhoto(img.currentSrc || img.src);
+                }
+            });
+
+            modal.addEventListener('click', e => {
+                if (e.target === modal) closePhoto();
+            });
+
+            document.addEventListener('keydown', e => {
+                if (!modal.hidden && e.key === 'Escape') closePhoto();
+            });
+        });
+    </script>
+{/block}

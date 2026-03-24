@@ -1,0 +1,293 @@
+# Layout
+Czech;Tschechisch
+English;Englisch
+Belarusian;Belarussisch
+German;Deutsch
+# Error
+Error Page;Fehlerseite
+Oops...;Ups...
+Your browser sent a request that this server could not understand or process.;Ihr Browser hat eine Anfrage gesendet, die der Server nicht verstanden hat oder nicht verarbeiten konnte.
+Server Error;Serverfehler
+We're sorry! Something went wrong on our side. Please try again later.;Entschuldigung! Auf unserer Seite ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut.
+You do not have permission to view this page. Please try contact the web site administrator if you believe you should be able to view this page.;Sie haben keine Berechtigung, diese Seite anzuzeigen. Wenn Sie der Meinung sind, Zugriff haben zu sollen, wenden Sie sich bitte an den Website-Administrator.
+Page Not Found;Seite nicht gefunden
+The page you requested could not be found. It is possible that the address is incorrect, or that the page no longer exists. Please use a search engine to find what you are looking for.;Die angeforderte Seite wurde nicht gefunden. Möglicherweise ist die Adresse falsch oder die Seite existiert nicht mehr. Bitte nutzen Sie eine Suchmaschine, um das Gesuchte zu finden.
+error 404;Fehler 404
+The page you requested has been taken off the site. We apologize for the inconvenience.;Die angeforderte Seite wurde von der Website entfernt. Wir entschuldigen uns für die Unannehmlichkeiten.
+error 410;Fehler 410
+We're sorry! The server encountered an internal error and was unable to complete your request. Please try again later.;Entschuldigung! Auf dem Server ist ein interner Fehler aufgetreten, die Anfrage konnte nicht abgeschlossen werden. Bitte versuchen Sie es später erneut.
+error 500;Fehler 500
+Site is temporarily down for maintenance;Die Website ist wegen Wartungsarbeiten vorübergehend nicht erreichbar
+We're Sorry;Es tut uns leid
+The site is temporarily down for maintenance. Please try again in a few minutes.;Die Website ist vorübergehend wegen Wartungsarbeiten nicht verfügbar. Bitte versuchen Sie es in wenigen Minuten erneut.
+# Header
+My account;Mein Konto
+About the app;Über die App
+Home Page;Startseite
+Account;Konto
+Logout;Abmelden
+Login;Anmelden
+Register;Registrieren
+# Footer
+About the project;Über das Projekt
+Author;Autor
+# Home Page
+Home Page;Startseite
+Find your training.;Finde dein Training.
+Join the community.;Werde Teil der Community.
+Book your lesson.;Buche deine Lektion.
+Advanced filters;Erweiterte Filter
+What are you looking for?;Wonach suchen Sie?
+Type of sport:;Sportart:
+City or location:;Stadt oder Ort:
+Date and time:;Datum und Uhrzeit:
+Search;Suchen
+Select;Auswählen
+Popular lessons;Beliebte Lektionen
+How it works;So funktioniert es
+Discover and book thousands of sports lessons, events, and sections near you. Join the sports community and achieve your goals!;Entdecke und buche Tausende von Sportlektionen, Veranstaltungen und Kursen in deiner Nähe. Schließe dich der Sport-Community an und erreiche deine Ziele!
+# Flash messages
+You have been logged out;Sie wurden abgemeldet
+# Sign
+Password:;Passwort:
+Invalid credentials;Ungültige Zugangsdaten
+# About
+Web Application for Efficient Organization of Sports Activities;Webanwendung zur effizienten Organisation von Sportaktivitäten
+is a responsive web application designed to help organize and manage sports activities such as group lessons, events, and sports sections.;ist eine responsive Webanwendung, die entwickelt wurde, um Sportaktivitäten wie Gruppentrainings, Veranstaltungen und Sportsektionen zu organisieren und zu verwalten.
+The application provides personalized accounts for both;Die Anwendung stellt personalisierte Konten bereit sowohl für
+regular users;gewöhnliche Nutzer
+and;als auch für
+organizers;Organisatoren
+The application supports multilingual interfaces (Czech, English, Belarusian, and German) to ensure accessibility for a diverse range of users.;Die Anwendung unterstützt mehrsprachige Oberflächen (Tschechisch, Englisch, Belarussisch und Deutsch), um die Zugänglichkeit für eine vielfältige Nutzerschaft zu gewährleisten.
+Users can browse and reserve events, while organizers can create, update, and manage their activities - including sending notifications to participants.;Nutzer können Veranstaltungen durchsuchen und reservieren, während Organisatoren ihre Aktivitäten erstellen, aktualisieren und verwalten können – einschließlich des Versendens von Benachrichtigungen an Teilnehmende.
+The goal is to provide a simple, efficient, and flexible user experience, solving common issues like complicated reservation systems and limited control for organizers through a carefully designed feature set.;Ziel ist es, ein einfaches, effizientes und flexibles Nutzungserlebnis zu bieten und häufige Probleme wie komplizierte Buchungssysteme und eingeschränkte Kontrollmöglichkeiten für Organisatoren durch ein sorgfältig gestaltetes Funktionsset zu lösen.
+Main Features;Hauptfunktionen
+User registration, profile editing, and account management;Benutzerregistrierung, Profilbearbeitung und Kontoverwaltung
+Browsing and reserving events, sections, and group lessons;Durchsuchen und Reservieren von Veranstaltungen, Sektionen und Gruppentrainings
+Filtering activities by sport type, difficulty, location, and more;Filtern von Aktivitäten nach Sportart, Schwierigkeitsgrad, Standort und mehr
+Organizer dashboard for managing activities and participants;Organisatoren-Dashboard zur Verwaltung von Aktivitäten und Teilnehmenden
+Sending real-time notifications to event attendees;Versenden von Echtzeit-Benachrichtigungen an Veranstaltungsteilnehmende
+Technology Stack;Technologiestack
+Communication:;Kommunikation:
+REST API architecture;REST-API-Architektur
+The application is built for real-world sports activity management, ensuring high usability and a seamless experience for all users.;Die Anwendung wurde für das reale Management von Sportaktivitäten entwickelt und gewährleistet eine hohe Benutzerfreundlichkeit sowie ein nahtloses Erlebnis für alle Nutzer.
+# Sport
+Invalid difficulty level;Ungültige Schwierigkeitsstufe
+# Base
+Changes saved;Änderungen gespeichert
+# Account
+Edit account;Konto bearbeiten
+Go to Home;Zur Startseite
+Contacts;Kontakte
+Personal information;Persönliche Daten
+First name;Vorname
+Last name;Nachname
+Phone;Telefon
+Save;Speichern
+# Organization
+Responsible user must have organizer role;Die verantwortliche Person muss die Rolle „Organisator“ haben.
+# Exception
+User not found;Benutzer nicht gefunden
+# Register
+Email is already registered;Email ist bereits registriert
+Repeat password:;Passwort wiederholen:
+Repeat password;Passwort wiederholen:
+Passwords must match;Passwörter müssen übereinstimmen
+Registration successful;Registrierung erfolgreich
+Registration failed. Please try again later;Registrierung fehlgeschlagen. Bitte versuchen Sie es später erneut.
+Please enter a valid email address;Bitte geben Sie eine gültige Email-Adresse ein
+# Event
+No events found;Keine Veranstaltungen gefunden
+Getter not found on entity;Getter in der Entität nicht gefunden
+Entity not found;Entität nicht gefunden
+Security token expired. Please submit again;Sicherheitstoken ist abgelaufen. Bitte senden Sie erneut.
+Search results;Suchergebnisse
+Login information;Anmeldedaten
+Please enter a valid phone number;Bitte geben Sie eine gültige Telefonnummer ein
+Password must be at least 8 characters long;Das Passwort muss mindestens 8 Zeichen lang sein
+This field is required.;Dieses Feld ist erforderlich.
+First name is required;Feld „Vorname“ ist erforderlich
+Last name is required;Feld „Nachname“ ist erforderlich
+Please fill at least one filter to search;Bitte füllen Sie für die Suche mindestens einen Filter aus
+Delete account;Konto löschen
+Confirm deletion;Löschung bestätigen
+Are you sure you want to delete your account permanently? This action cannot be undone;Möchten Sie Ihr Konto wirklich dauerhaft löschen? Diese Aktion kann nicht rückgängig gemacht werden.
+Your account has been deleted;Ihr Konto wurde gelöscht
+Cancel;Abbrechen
+Delete;Löschen
+Max file size is 2 MB;Maximale Dateigröße: 2 MB
+Only JPEG, PNG or GIF images are allowed;Es sind nur Bilder im Format JPEG, PNG oder GIF erlaubt.
+The image must be at most eight hundred by eight hundred pixels;Das Bild darf höchstens achthundert mal achthundert Pixel groß sein
+Photo deleted;Foto gelöscht
+Upload photo;Foto hochladen
+Delete photo;Foto löschen
+Profile photo;Profilfoto
+Reserve;Reservieren
+Details;Details
+Finded events;Gefundene Veranstaltungen
+Enter;Eingeben
+Date range:;Datumsbereich:
+Capacity:;Kapazität:
+Min;Von
+Max;Bis
+Organization:;Organisation:
+Location:;Ort:
+Location;Ort
+Type:;Typ:
+Basic information;Basisinformationen
+Description;Beschreibung
+Close;Schließen
+Leave;Teilnahme abbrechen
+No reservations found;Keine Reservierungen gefunden
+Actions;Aktionen
+Reserved events;Reservierte Veranstaltungen
+My reservations;Meine Reservierungen
+Your reservation has been cancelled;Ihre Reservierung wurde storniert
+You have no active reservation for this event;Sie haben keine aktive Reservierung für diese Veranstaltung
+Event not found;Veranstaltung nicht gefunden
+Sorry, this event is already full;Leider ist diese Veranstaltung bereits ausgebucht
+You have already reserved this event;Sie haben diese Veranstaltung bereits reserviert
+You must be logged in to cancel your reservation;Zum Stornieren der Reservierung müssen Sie angemeldet sein
+Your reservation has been successfully confirmed!;Ihre Reservierung wurde erfolgreich bestätigt!
+You need to be logged in to make a reservation;Zum Reservieren müssen Sie angemeldet sein
+Reservation;Reservierung
+Session expired, please log in again;Sitzung abgelaufen, bitte melden Sie sich erneut an
+Event photo(s);Event-Foto(s)
+No participants yet;Noch keine Teilnehmenden
+Participants;Teilnehmende
+Verification code;Verifizierungscode
+Please enter the verification code sent to your email;Bitte geben Sie den an Ihre Email gesendeten Verifizierungscode ein
+Code must be 6 digits;Der Code muss 6 Ziffern haben
+Verify;Bestätigen
+Too many attempts. Try again later;Zu viele Versuche. Bitte versuchen Sie es später erneut.
+You are temporarily blocked for 20 minutes;Sie sind vorübergehend für 20 Minuten blockiert
+Invalid or expired verification code;Ungültiger oder abgelaufener Verifizierungscode
+Verification session expired. Please register again;Verifizierungssitzung abgelaufen. Bitte registrieren Sie sich erneut.
+Registration successful!;Registrierung erfolgreich!
+Verification session expired. Please log in again;Verifizierungssitzung abgelaufen. Bitte melden Sie sich erneut an.
+Login successful!;Anmeldung erfolgreich!
+Login failed;Anmeldung fehlgeschlagen
+Too many attempts. Please try again in %d minutes;Zu viele Versuche. Bitte versuchen Sie es in %d Minuten erneut.
+You have reached the limit of verification emails. Please wait 20 minutes;Sie haben das Limit der Verifizierungs-Emails erreicht. Bitte warten Sie 20 Minuten.
+Failed to send verification email. Please try again later;Verifizierungs-Email konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.
+Verification code has been sent to your email;Der Verifizierungscode wurde an Ihre Email gesendet.
+Too many verification requests. Please wait 20 minutes;Zu viele Verifizierungsanfragen. Bitte warten Sie 20 Minuten.
+Your login verification code:;Ihr Verifizierungscode für die Anmeldung:
+This code is valid for 5 minutes;Dieser Code ist 5 Minuten gültig
+Failed to send verification email;Verifizierungs-Email konnte nicht gesendet werden
+Verification code sent to your email. Please check your inbox;Verifizierungscode wurde an Ihre Email gesendet. Bitte prüfen Sie Ihr Postfach.
+Login verification;Anmelde-Verifizierung
+Email verification;Email-Verifizierung
+Please enter the 6-digit verification code that was sent to your email address;Bitte geben Sie den sechsstelligen Verifizierungscode ein, der an Ihre Email-Adresse gesendet wurde.
+Back to login;Zurück zur Anmeldung
+Back to registration;Zurück zur Registrierung
+Too many failed attempts. Try again at %s.;Zu viele fehlgeschlagene Versuche. Versuchen Sie es erneut um %s.
+Login verification code;Verifizierungscode für die Anmeldung
+Welcome to our platform!;Willkommen auf unserer Plattform!
+Email verification code;Verifizierungscode für die Email
+Your verification code is:;Ihr Verifizierungscode lautet:
+Password reset code;Passwort-Zurücksetzungscode
+Password;Passwort
+Your password reset code:;Ihr Code zum Zurücksetzen des Passworts:
+Send verification code;Verifizierungscode senden
+Reset password;Passwort zurücksetzen
+Password reset verification;Verifizierung der Passwortzurücksetzung
+Create new password;Neues Passwort erstellen
+New password;Neues Passwort
+Please enter a new password;Bitte geben Sie ein neues Passwort ein
+Confirm password;Passwort bestätigen
+Please confirm your new password;Bitte bestätigen Sie Ihr neues Passwort
+Passwords do not match;Passwörter stimmen nicht überein
+Save new password;Neues Passwort speichern
+Password successfully updated! You can now log in;Passwort erfolgreich aktualisiert! Sie können sich jetzt anmelden.
+Failed to update password;Passwort konnte nicht aktualisiert werden
+User with email '%s' not found;Benutzer mit Email „%s“ nicht gefunden
+Back to password reset;Zurück zur Passwortzurücksetzung
+I am an organizer;Ich bin Organisator
+Forgot password?;Passwort vergessen?
+Verification successful! Please enter your new password;Verifizierung erfolgreich! Bitte geben Sie Ihr neues Passwort ein.
+Verification session expired. Please try again;Verifizierungssitzung abgelaufen. Bitte versuchen Sie es erneut.
+Your email has been successfully updated!;Ihre Email wurde erfolgreich aktualisiert!
+Back to account settings;Zurück zu den Kontoeinstellungen
+Email change confirmation;Bestätigung der Email-Änderung
+Confirm your new email;Bestätigen Sie Ihre neue Email
+Your verification code is:;Ihr Verifizierungscode lautet:
+Verification code sent to your new email;Verifizierungscode wurde an Ihre neue Email gesendet
+This email is already in use;Diese Email wird bereits verwendet
+Organization deleted;Organisation gelöscht
+Create new organization;Neue Organisation erstellen
+My organizations;Meine Organisationen
+You have no organizations yet;Sie haben noch keine Organisationen
+Edit;Bearbeiten
+View;Ansehen
+Organization list;Organisationsliste
+Events;Veranstaltungen
+Edit organization;Organisation bearbeiten
+Organizations;Organisationen
+Name;Name
+Event deleted;Veranstaltung gelöscht
+You have no events yet;Sie haben noch keine Veranstaltungen
+Create new event;Neue Veranstaltung erstellen
+My events;Meine Veranstaltungen
+Type;Typ
+Starts at;Beginn
+Ends at;Ende
+Capacity;Kapazität
+Organization;Organisation
+Event list;Veranstaltungsliste
+Notification sent to all participants;Benachrichtigung an alle Teilnehmenden gesendet
+Notify participants;Teilnehmende benachrichtigen
+Enter organization name;Namen der Organisation eingeben
+Short description of your organization;Kurze Beschreibung Ihrer Organisation
+Organization not found;Organisation nicht gefunden
+Responsible user not found;Verantwortlicher Benutzer nicht gefunden
+Organization updated successfully!;Organisation erfolgreich aktualisiert!
+Organization created successfully!;Organisation erfolgreich erstellt!
+Back to organization list;Zurück zur Organisationsliste
+Edit organization;Organisation bearbeiten
+Creating new organization;Neue Organisation wird erstellt
+Creating new event;Neue Veranstaltung wird erstellt
+Edit event;Veranstaltung bearbeiten
+Event details;Details zur Veranstaltung
+Back to event list;Zurück zur Veranstaltungsliste
+Organization not found for this user;Für diesen Benutzer wurde keine Organisation gefunden
+New participant joined your event;Neuer Teilnehmender ist Ihrer Veranstaltung beigetreten
+has joined your event;ist Ihrer Veranstaltung beigetreten
+Reservation confirmed;Reservierung bestätigt
+Your reservation for the event;Ihre Reservierung für die Veranstaltung
+has been confirmed!;wurde bestätigt!
+has left the event;hat die Veranstaltung verlassen
+You have cancelled your reservation for the event;Sie haben Ihre Reservierung für die Veranstaltung storniert
+Participant left your event;Teilnehmender hat Ihre Veranstaltung verlassen
+Reservation cancelled;Reservierung storniert
+Message:;Nachricht:
+Please enter a message;Bitte geben Sie eine Nachricht ein
+Enter your message here;Geben Sie hier Ihre Nachricht ein
+Message:;Nachricht:
+User not logged in;Benutzer ist nicht angemeldet
+File must be smaller than 5 MB;Die Datei muss kleiner als 5 MB sein
+Failed to upload image:;Bild konnte nicht hochgeladen werden:
+Send;Senden
+Please select an organization;Bitte wählen Sie eine Organisation aus
+User ID required for EventForm;Für das Event-Formular ist eine Benutzer-ID erforderlich
+Event updated successfully!;Veranstaltung erfolgreich aktualisiert!
+Event created successfully!;Veranstaltung erfolgreich erstellt!
+Enter event title;Geben Sie den Titel der Veranstaltung ein
+Short description of the event;Kurze Beschreibung der Veranstaltung
+Type or select existing;Eingeben oder bestehende auswählen
+Capacity must be at least 1;Kapazität muss mindestens 1 betragen
+Sport or select existing;Sportart eingeben oder bestehende auswählen
+Location or select existing;Ort eingeben oder bestehenden auswählen
+Media;Medien
+My details;Meine Angaben
+Sport:;Sport:
+Sport;Sport
+Verify account deletion;Kontolöschung verifizieren
+Verification code sent to your email;Der Bestätigungscode wurde an Ihre E-Mail-Adresse gesendet
+Account deletion confirmation;Bestätigung der Kontolöschung
+Confirm account deletion;Kontolöschung bestätigen
+Your account has been permanently deleted;Ihr Konto wurde dauerhaft gelöscht
+Notification from organizer;Benachrichtigung vom Veranstalter
+Event is full;Die Veranstaltung ist voll
+We could not send the confirmation email, please try again later;Die Bestätigungs-E-Mail konnte nicht gesendet werden, bitte versuchen Sie es später erneut
+No popular events found;Es wurden keine beliebten Veranstaltungen gefunden

@@ -1,0 +1,16 @@
+{
+	"type": "module",
+	"license": "MIT",
+	"dependencies": {
+		"bootstrap": "^5.3.7"
+	},
+	"devDependencies": {
+		"@nette/vite-plugin": "^1.0.1",
+		"sass": "^1.89.2",
+		"vite": "7.1.5"
+	},
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build"
+	}
+}
