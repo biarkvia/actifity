@@ -152,7 +152,7 @@ yarn build
 
 This project uses **[Vite](https://vitejs.dev/)** to build and serve frontend assets.
 
-Vite is fast and modern, supports hot module replacement (HMR), and integrates well with Nette, Symfony, and other PHP backends.
+The Vite configuration uses `@nette/vite-plugin` to integrate with Nette.
 
 ### Production build (for deployment)
 
@@ -265,8 +265,8 @@ and ensuring your **routing configuration** matches your implemented presenters.
 
 ## Key Features
 
-1. **Frontend**: Use modern frontend technologies (e.g., React) and choose an appropriate stack.
-2. **Backend**: Use a robust framework (Symfony recommended) with REST API endpoints.
+1. The **frontend** uses Latte templates, Bootstrap, and JavaScript.
+2. The **backend** runs on Nette and exposes REST API endpoints through Contributte API Router.
 3. **Requirements**: Gather user and organizer requirements; define core features to address usability gaps (simplified booking, comprehensive filters, multi-sport support).
 4. **Architecture**: Design a scalable, modular architecture including:
     - User accounts (registration, profile edit/delete)
